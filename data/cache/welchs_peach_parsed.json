@@ -1,0 +1,51 @@
+{
+  "file_path": "html_input\\welchs_peach.html",
+  "file_name": "welchs_peach.html",
+  "product_name": "Welchs Peach",
+  "text": "# Product Label Information: Welchs Peach\n\n## Product Type\nCarbonated Soft Drink\n\n## Nutrition Facts\nServing size: Serving size12 fl oz\nServings per container: About 1servings per container\nCalories: 192\n\nNutrients:\n  - Total Fat0 g0%\n  - Saturated Fat 0 g0%\n  - TransFat 0 g\n  - Cholesterol0 mg0%\n  - Sodium0 mg0%\n  - Total Carbohydrate48 g15%\n  - Total Sugars 45 g\n  - Protein0 g\n\n## Ingredients\nPurified Water, High Fructose Corn Syrup, Carbon Dioxide, Flavoring, Citric Acid, Sodium Citrate, Coloring, Concentrated Fruit Juice, Potassium Citrate\n\n## Manufacturer\nNongshim Co., Ltd.\n\n## Storage Instructions\nStore in a cool, dry place. Consume quickly after opening.\n\n## Cautions and Warnings\n  - Report any substandard or defective food to 1399.\n  - Do not consume if the container is deformed, expanded, damaged, or if the contents are altered.\n  - For returns or exchanges: Nongshim Co., Ltd. (Customer Service: 8080-904057170108 or exchange at the place of purchase).\n  - Welch's is a registered trademark of Welch's.\n",
+  "text_length": 1025,
+  "structured_data": {
+    "nutrition_facts": {
+      "serving_size": "Serving size12 fl oz",
+      "servings_per_container": "About 1servings per container",
+      "calories": "192",
+      "nutrients": {
+        "0": "Total Fat0 g0%",
+        "1": "Saturated Fat 0 g0%",
+        "2": "TransFat 0 g",
+        "3": "Cholesterol0 mg0%",
+        "4": "Sodium0 mg0%",
+        "5": "Total Carbohydrate48 g15%",
+        "6": "Total Sugars 45 g",
+        "7": "Protein0 g"
+      }
+    },
+    "ingredients": [
+      "Purified Water",
+      "High Fructose Corn Syrup",
+      "Carbon Dioxide",
+      "Flavoring",
+      "Citric Acid",
+      "Sodium Citrate",
+      "Coloring",
+      "Concentrated Fruit Juice",
+      "Potassium Citrate"
+    ],
+    "manufacturer": "Nongshim Co., Ltd.",
+    "storage": "Store in a cool, dry place. Consume quickly after opening.",
+    "cautions": [
+      "Report any substandard or defective food to 1399.",
+      "Do not consume if the container is deformed, expanded, damaged, or if the contents are altered.",
+      "For returns or exchanges: Nongshim Co., Ltd. (Customer Service: 8080-904057170108 or exchange at the place of purchase).",
+      "Welch's is a registered trademark of Welch's."
+    ],
+    "product_type": "Carbonated Soft Drink"
+  },
+  "metadata": {
+    "source_file": "html_input\\welchs_peach.html",
+    "product_type": "Carbonated Soft Drink",
+    "has_nutrition_facts": true,
+    "has_ingredients": true,
+    "ingredient_count": 9
+  }
+}

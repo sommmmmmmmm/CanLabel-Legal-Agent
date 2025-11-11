@@ -1,0 +1,100 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Results
+results/
+output/
+temp_*.jpg
+temp_*.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# EasyOCR models
+.EasyOCR/
+
+# Test images (optional - remove if you want to track them)
+sample_images/
+test_images/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# Logs
+*.log
+
+# Environment variables (보안상 제외)
+.env
+
+# 테스트 결과 파일들
+*_results.json
+*_result.json
+langgraph_test_result.json
+chromadb_performance_results.json
+rag_answer_quality_results.json
+rag_performance_test_results.json
+similarity_comparison_results.json
+
+# 분석 결과 파일들
+chunking_analysis.csv
+chunking_summary.json
+sample_chunks.json
+*_metadata.json
+
+# 생성된 다이어그램 파일들
+*.dot
+*.pdf
+*.png
+*.svg
+workflow_diagram.*
+langgraph_workflow_diagram.*
+*_highlighted.png
+
+# HTML 프로토타입 및 생성 파일들
+*_visualizer.html
+*_viewer.html
+*_prototype.html
+label_converter_ui_prototype.html
+welchs_interactive_viewer.html
+agent_workflow_visualizer.html
+
+# 임시 및 업로드 폴더
+uploads/
+.cache/
+
+# 검증 출력 폴더
+outputs/

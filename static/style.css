@@ -1,0 +1,440 @@
+/* 기본 스타일 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 헤더 */
+.header {
+    text-align: center;
+    color: white;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* 통계 섹션 */
+.stats-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-value {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* 업로드 섹션 */
+.upload-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.upload-section h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.upload-area {
+    border: 3px dashed #ccc;
+    border-radius: 12px;
+    padding: 60px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #fafafa;
+}
+
+.upload-area:hover {
+    border-color: #667eea;
+    background: #f0f4ff;
+}
+
+.upload-area.drag-over {
+    border-color: #667eea;
+    background: #e8eeff;
+}
+
+.upload-prompt svg {
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.upload-prompt p {
+    font-size: 1.1rem;
+    color: #666;
+    margin: 10px 0;
+}
+
+.upload-hint {
+    font-size: 0.9rem !important;
+    color: #999 !important;
+}
+
+/* 버튼 */
+.btn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #e0e0e0;
+}
+
+/* 로딩 */
+.loading-section {
+    background: white;
+    padding: 60px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #667eea;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 결과 섹션 */
+.result-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.result-section h2 {
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* 점수 카드 */
+.score-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.score-main {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 5px;
+}
+
+.score-number {
+    font-size: 5rem;
+    font-weight: bold;
+}
+
+.score-max {
+    font-size: 2rem;
+    opacity: 0.8;
+}
+
+.score-status {
+    font-size: 1.3rem;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+/* 박스 스타일 */
+.summary-box,
+.issues-box,
+.recommendations-box {
+    background: #f9f9f9;
+    border-left: 4px solid #667eea;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.summary-box h3,
+.issues-box h3,
+.recommendations-box h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.summary-box p {
+    line-height: 1.6;
+    color: #555;
+}
+
+/* 이슈 리스트 */
+.issues-list,
+.recommendations-list {
+    list-style: none;
+    padding: 0;
+}
+
+.issues-list li,
+.recommendations-list li {
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    background: white;
+    border-left: 4px solid #ddd;
+}
+
+.issues-list li.severity-high {
+    border-left-color: #ef4444;
+    background: #fef2f2;
+}
+
+.issues-list li.severity-medium {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.issues-list li.severity-low {
+    border-left-color: #10b981;
+    background: #f0fdf4;
+}
+
+.issue-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-right: 10px;
+    text-transform: uppercase;
+}
+
+.issue-badge.high {
+    background: #ef4444;
+    color: white;
+}
+
+.issue-badge.medium {
+    background: #f59e0b;
+    color: white;
+}
+
+.issue-badge.low {
+    background: #10b981;
+    color: white;
+}
+
+.issue-text {
+    font-weight: 500;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.issue-regulation {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.recommendations-list li {
+    border-left-color: #667eea;
+}
+
+/* 추출된 텍스트 */
+.extracted-text-details {
+    margin-top: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.extracted-text-details summary {
+    padding: 15px;
+    background: #f9f9f9;
+    cursor: pointer;
+    font-weight: 600;
+    color: #667eea;
+}
+
+.extracted-text-details summary:hover {
+    background: #f0f0f0;
+}
+
+.extracted-text-details pre {
+    padding: 20px;
+    background: #fafafa;
+    overflow-x: auto;
+    line-height: 1.6;
+    color: #555;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+/* 이력 섹션 */
+.history-section {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.history-section h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.history-list {
+    display: grid;
+    gap: 15px;
+}
+
+.history-item {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.history-item:hover {
+    background: #f0f4ff;
+    transform: translateX(5px);
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.history-filename {
+    font-weight: 600;
+    color: #333;
+}
+
+.history-score {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.history-info {
+    display: flex;
+    gap: 20px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.history-issues {
+    color: #ef4444;
+}
+
+.loading-text {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .stats-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .score-number {
+        font-size: 3.5rem;
+    }
+    
+    .upload-area {
+        padding: 40px 15px;
+    }
+}
+

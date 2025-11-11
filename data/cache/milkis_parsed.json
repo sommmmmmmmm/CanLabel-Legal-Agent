@@ -1,0 +1,55 @@
+{
+  "file_path": "html_input\\milkis.html",
+  "file_name": "milkis.html",
+  "product_name": "Milkis",
+  "text": "# Product Label Information: Milkis\n\n## Product Type\nCarbonated Soft Drink\n\n## Nutrition Facts\nServing size: Serving size8.45 fl oz\nServings per container: About 1servings per container\nCalories: 130\n\nNutrients:\n  - Total Fat0 g0%\n  - Saturated Fat 0 g0%\n  - TransFat 0 g\n  - Cholesterol0 mg0%\n  - Sodium16 mg1%\n  - Total Carbohydrate31 g10%\n  - Total Sugars 31 g\n  - Includes 31 g Added Sugars31%\n  - ProteinLess than 1 g\n\n## Ingredients\nPurified Water, High Fructose Corn Syrup, Sugar, Mixed Milk Powder (Skim Milk Powder, Whey Powder), Soy Polysaccharide, Carbon Dioxide, Citric Acid, Alcohol, Propylene Glycol, Triacetin, Vanillin, Orange Oil, Artificial Flavor\n\n## Manufacturer\nLotte Chilsung Beverage Co., Ltd.\n\n## Storage Instructions\nStore in a cool place away from direct sunlight, refrigerate after opening\n\n## Cautions and Warnings\n  - Be careful as it may overflow when opened\n  - Do not consume if the container is damaged or the contents are altered\n",
+  "text_length": 964,
+  "structured_data": {
+    "nutrition_facts": {
+      "serving_size": "Serving size8.45 fl oz",
+      "servings_per_container": "About 1servings per container",
+      "calories": "130",
+      "nutrients": {
+        "0": "Total Fat0 g0%",
+        "1": "Saturated Fat 0 g0%",
+        "2": "TransFat 0 g",
+        "3": "Cholesterol0 mg0%",
+        "4": "Sodium16 mg1%",
+        "5": "Total Carbohydrate31 g10%",
+        "6": "Total Sugars 31 g",
+        "7": "Includes 31 g Added Sugars31%",
+        "8": "ProteinLess than 1 g"
+      }
+    },
+    "ingredients": [
+      "Purified Water",
+      "High Fructose Corn Syrup",
+      "Sugar",
+      "Mixed Milk Powder (Skim Milk Powder",
+      "Whey Powder)",
+      "Soy Polysaccharide",
+      "Carbon Dioxide",
+      "Citric Acid",
+      "Alcohol",
+      "Propylene Glycol",
+      "Triacetin",
+      "Vanillin",
+      "Orange Oil",
+      "Artificial Flavor"
+    ],
+    "manufacturer": "Lotte Chilsung Beverage Co., Ltd.",
+    "storage": "Store in a cool place away from direct sunlight, refrigerate after opening",
+    "cautions": [
+      "Be careful as it may overflow when opened",
+      "Do not consume if the container is damaged or the contents are altered"
+    ],
+    "product_type": "Carbonated Soft Drink"
+  },
+  "metadata": {
+    "source_file": "html_input\\milkis.html",
+    "product_type": "Carbonated Soft Drink",
+    "has_nutrition_facts": true,
+    "has_ingredients": true,
+    "ingredient_count": 14
+  }
+}

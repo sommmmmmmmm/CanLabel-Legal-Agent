@@ -1,0 +1,159 @@
+{
+  "product_name": "Fanta Orange",
+  "source_html": "fanta_orange.html",
+  "product_type": "Carbonated Soft Drink",
+  "total_errors": 6,
+  "errors": [
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Vitamin D",
+        "severity": "warning",
+        "message": "Vitamin D 권장 영양소"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(8)(ii)",
+        "guidance": "Yes, Vitamin D, Calcium, Iron, and Potassium are required to be listed on FDA nutrition labels. According to the FDA regulations, specifically 21 CFR 101.9(c)(8)(ii), the declaration of these vitamins...",
+        "sources": [
+          {
+            "source": "What’s on the Nutrition Facts Label.pdf",
+            "category": "factors"
+          },
+          {
+            "source": "21 CFR 101.9 (up to date as of 9-29-2025).pdf",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Calcium",
+        "severity": "warning",
+        "message": "Calcium 권장 영양소"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(8)(ii)",
+        "guidance": "Yes, Vitamin D, Calcium, Iron, and Potassium are required to be listed on FDA nutrition labels. According to the FDA regulations, specifically 21 CFR 101.9(c)(8)(ii), the declaration of these vitamins...",
+        "sources": [
+          {
+            "source": "What’s on the Nutrition Facts Label.pdf",
+            "category": "factors"
+          },
+          {
+            "source": "21 CFR 101.9 (up to date as of 9-29-2025).pdf",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Iron",
+        "severity": "warning",
+        "message": "Iron 권장 영양소"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(8)(ii)",
+        "guidance": "Yes, Vitamin D, Calcium, Iron, and Potassium are required to be listed on FDA nutrition labels. According to the FDA regulations, specifically 21 CFR 101.9(c)(8)(ii), the declaration of these vitamins...",
+        "sources": [
+          {
+            "source": "What’s on the Nutrition Facts Label.pdf",
+            "category": "factors"
+          },
+          {
+            "source": "21 CFR 101.9 (up to date as of 9-29-2025).pdf",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Potassium",
+        "severity": "warning",
+        "message": "Potassium 권장 영양소"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(8)(ii)",
+        "guidance": "Yes, Vitamin D, Calcium, Iron, and Potassium are required to be listed on FDA nutrition labels. According to the FDA regulations, specifically 21 CFR 101.9(c)(8)(ii), the declaration of these vitamins...",
+        "sources": [
+          {
+            "source": "What’s on the Nutrition Facts Label.pdf",
+            "category": "factors"
+          },
+          {
+            "source": "21 CFR 101.9 (up to date as of 9-29-2025).pdf",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.section",
+        "element_type": "ingredients-section"
+      },
+      "incorrect": {
+        "current_value": "Purified Water, Sugar Syrup, Carbon Dioxide, Citric Acid, Gum Arabic, Artificial Flavor Orange Flavor, Sucrose, Sucrose Acetate Isobutyrate, Propylene Glycol, Sunset Yellow FCF, Vitamin C, Sucralose.",
+        "issue": "성분 순서가 무게 순서대로 나열되어야 함",
+        "severity": "info",
+        "message": "성분 순서 확인 (12개)"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.4(a)",
+        "guidance": "Ingredients on FDA labels must be listed in descending order of predominance by weight. This means that the ingredient that weighs the most is listed first, followed by the next heaviest ingredient, a...",
+        "sources": [
+          {
+            "source": "Food-Labeling-Guide.pdf",
+            "category": "legal"
+          },
+          {
+            "source": "Food-Labeling-Guide.pdf",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.section",
+        "element_type": "ingredients-section"
+      },
+      "missing": {
+        "item": "Allergen information",
+        "severity": "info",
+        "message": "알레르겐 정보 권장"
+      },
+      "reference": {
+        "regulation": "FALCPA",
+        "guidance": "The FDA allergen labeling requirements are primarily governed by the Food Allergen Labeling and Consumer Protection Act (FALCPA), which mandates specific labeling practices for major food allergens. H...",
+        "sources": [
+          {
+            "source": "Food-Labeling-Guide.pdf",
+            "category": "legal"
+          },
+          {
+            "source": "Food-Labeling-Guide.pdf",
+            "category": "legal"
+          }
+        ]
+      }
+    }
+  ]
+}

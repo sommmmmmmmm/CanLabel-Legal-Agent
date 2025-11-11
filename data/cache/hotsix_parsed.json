@@ -1,0 +1,62 @@
+{
+  "file_path": "html_input\\hotsix.html",
+  "file_name": "hotsix.html",
+  "product_name": "Hotsix",
+  "text": "# Product Label Information: Hotsix\n\n## Product Type\nCarbonated Soft Drink\n\n## Nutrition Facts\nServing size: Serving size8.45 fl oz\nServings per container: About 1servings per container\nCalories: 120\n\nNutrients:\n  - Total Fat0g0%\n  - Saturated Fat 0g0%\n  - TransFat 0g\n  - Cholesterol0mg0%\n  - Sodium70mg4%\n  - Total Carbohydrate30g9%\n  - Total Sugars 30g\n  - Includes 30g Added Sugars30%\n  - Protein0g\n\n## Ingredients\nPurified Water, High Fructose Corn Syrup, Carbon Dioxide, Guarana Extract, Taurine, Citric Acid, Sodium Citrate, Artificial Flavors (3 types), Vitamin C, Decaffeinated Black Tea Extract Powder, Acanthopanax Senticosus Extract Concentrate, Inositol, Mixed Preparation (L-Isoleucine, L-Valine, L-Leucine), Ginseng Extract Concentrate, Mixed Preparation (Nicotinamide, Vitamin B6 Hydrochloride, Calcium Pantothenate, Vitamin B2), Black Tea Extract Powder\n\n## Manufacturer\nLotte Chilsung Beverage Co., Ltd.\n\n## Storage Instructions\nStore in a cool place away from direct sunlight, do not freeze. Refrigerate after opening and consume quickly.\n\n## Cautions and Warnings\n  - Do not consume if the container is deformed, swollen, damaged, or if the contents are spoiled.\n  - Children, pregnant women, and individuals sensitive to caffeine should exercise caution when consuming.\n",
+  "text_length": 1291,
+  "structured_data": {
+    "nutrition_facts": {
+      "serving_size": "Serving size8.45 fl oz",
+      "servings_per_container": "About 1servings per container",
+      "calories": "120",
+      "nutrients": {
+        "0": "Total Fat0g0%",
+        "1": "Saturated Fat 0g0%",
+        "2": "TransFat 0g",
+        "3": "Cholesterol0mg0%",
+        "4": "Sodium70mg4%",
+        "5": "Total Carbohydrate30g9%",
+        "6": "Total Sugars 30g",
+        "7": "Includes 30g Added Sugars30%",
+        "8": "Protein0g"
+      }
+    },
+    "ingredients": [
+      "Purified Water",
+      "High Fructose Corn Syrup",
+      "Carbon Dioxide",
+      "Guarana Extract",
+      "Taurine",
+      "Citric Acid",
+      "Sodium Citrate",
+      "Artificial Flavors (3 types)",
+      "Vitamin C",
+      "Decaffeinated Black Tea Extract Powder",
+      "Acanthopanax Senticosus Extract Concentrate",
+      "Inositol",
+      "Mixed Preparation (L-Isoleucine",
+      "L-Valine",
+      "L-Leucine)",
+      "Ginseng Extract Concentrate",
+      "Mixed Preparation (Nicotinamide",
+      "Vitamin B6 Hydrochloride",
+      "Calcium Pantothenate",
+      "Vitamin B2)",
+      "Black Tea Extract Powder"
+    ],
+    "manufacturer": "Lotte Chilsung Beverage Co., Ltd.",
+    "storage": "Store in a cool place away from direct sunlight, do not freeze. Refrigerate after opening and consume quickly.",
+    "cautions": [
+      "Do not consume if the container is deformed, swollen, damaged, or if the contents are spoiled.",
+      "Children, pregnant women, and individuals sensitive to caffeine should exercise caution when consuming."
+    ],
+    "product_type": "Carbonated Soft Drink"
+  },
+  "metadata": {
+    "source_file": "html_input\\hotsix.html",
+    "product_type": "Carbonated Soft Drink",
+    "has_nutrition_facts": true,
+    "has_ingredients": true,
+    "ingredient_count": 21
+  }
+}

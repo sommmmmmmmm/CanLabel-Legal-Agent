@@ -1,0 +1,60 @@
+{
+  "file_path": "html_input\\pepsi_zero.html",
+  "file_name": "pepsi_zero.html",
+  "product_name": "Pepsi Zero",
+  "text": "# Product Label Information: Pepsi Zero\n\n## Product Type\nCarbonated Soft Drink\n\n## Nutrition Facts\nServing size: Serving size7.1 fl oz\nServings per container: About 1servings per container\nCalories: 0\n\nNutrients:\n  - Total Fat0g0%\n  - Saturated Fat 0g0%\n  - TransFat 0g\n  - Cholesterol0mg0%\n  - Sodium36mg2%\n  - Total Carbohydrate0g0%\n  - Total Sugars 0g\n  - Includes 0g Added Sugars0%\n  - Protein0g\n\n## Ingredients\nPurified Water, Carbon Dioxide, Caramel Color V, Propylene Glycol, Citric Acid, Sodium Citrate, Phosphoric Acid, Aspartame (Sweetener, Contains Phenylalanine), Acesulfame Potassium (Sweetener), Caffeine (Flavor Enhancer), Sucralose (Sweetener), Artificial Flavors (Lime Flavor, Cola Flavor), Coconut Oil\n\n## Manufacturer\nLotte Chilsung Beverage Co., Ltd.\n\n## Storage Instructions\nStore in a cool place away from direct sunlight. Refrigerate after opening and consume quickly.\n\n## Cautions and Warnings\n  - Manufactured in a facility that processes products containing milk, buckwheat, peanuts, soybeans, wheat, peaches, tomatoes, sulfites, walnuts, and pine nuts.\n  - Report any substandard or defective food products to 1399.\n  - Exchange or compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission notice).\n  - Do not consume if the container is deformed, swollen, damaged, or if the contents are spoiled.\n  - Do not store in high-temperature areas such as inside a car exposed to direct sunlight, or heat the product as it may cause damage.\n  - Storing at sub-zero temperatures may cause product damage.\n",
+  "text_length": 1557,
+  "structured_data": {
+    "nutrition_facts": {
+      "serving_size": "Serving size7.1 fl oz",
+      "servings_per_container": "About 1servings per container",
+      "calories": "0",
+      "nutrients": {
+        "0": "Total Fat0g0%",
+        "1": "Saturated Fat 0g0%",
+        "2": "TransFat 0g",
+        "3": "Cholesterol0mg0%",
+        "4": "Sodium36mg2%",
+        "5": "Total Carbohydrate0g0%",
+        "6": "Total Sugars 0g",
+        "7": "Includes 0g Added Sugars0%",
+        "8": "Protein0g"
+      }
+    },
+    "ingredients": [
+      "Purified Water",
+      "Carbon Dioxide",
+      "Caramel Color V",
+      "Propylene Glycol",
+      "Citric Acid",
+      "Sodium Citrate",
+      "Phosphoric Acid",
+      "Aspartame (Sweetener",
+      "Contains Phenylalanine)",
+      "Acesulfame Potassium (Sweetener)",
+      "Caffeine (Flavor Enhancer)",
+      "Sucralose (Sweetener)",
+      "Artificial Flavors (Lime Flavor",
+      "Cola Flavor)",
+      "Coconut Oil"
+    ],
+    "manufacturer": "Lotte Chilsung Beverage Co., Ltd.",
+    "storage": "Store in a cool place away from direct sunlight. Refrigerate after opening and consume quickly.",
+    "cautions": [
+      "Manufactured in a facility that processes products containing milk, buckwheat, peanuts, soybeans, wheat, peaches, tomatoes, sulfites, walnuts, and pine nuts.",
+      "Report any substandard or defective food products to 1399.",
+      "Exchange or compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission notice).",
+      "Do not consume if the container is deformed, swollen, damaged, or if the contents are spoiled.",
+      "Do not store in high-temperature areas such as inside a car exposed to direct sunlight, or heat the product as it may cause damage.",
+      "Storing at sub-zero temperatures may cause product damage."
+    ],
+    "product_type": "Carbonated Soft Drink"
+  },
+  "metadata": {
+    "source_file": "html_input\\pepsi_zero.html",
+    "product_type": "Carbonated Soft Drink",
+    "has_nutrition_facts": true,
+    "has_ingredients": true,
+    "ingredient_count": 15
+  }
+}

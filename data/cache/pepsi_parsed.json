@@ -1,0 +1,53 @@
+{
+  "file_path": "html_input\\pepsi.html",
+  "file_name": "pepsi.html",
+  "product_name": "Pepsi",
+  "text": "# Product Label Information: Pepsi\n\n## Product Type\nCarbonated Soft Drink\n\n## Nutrition Facts\nServing size: Serving size8.45 fl oz\nServings per container: About 1servings per container\nCalories: 110\n\nNutrients:\n  - Total Fat0 g0%\n  - Saturated Fat 0 g0%\n  - TransFat 0 g\n  - Cholesterol0 mg0%\n  - Sodium7 mg0%\n  - Total Carbohydrate28 g9%\n  - Total Sugars 28 g\n  - Includes 28 g Added Sugars28%\n  - Protein0 g\n\n## Ingredients\nPurified Water, High Fructose Corn Syrup, Sugar, Carbon Dioxide, Blend A (Caramel Color IV, Purified Water, Artificial Flavor (Cola Flavor)), Blend B (Phosphoric Acid, Purified Water, Caffeine (Flavor Enhancer))\n\n## Manufacturer\nLotte Chilsung Beverage Co., Ltd.\n\n## Storage Instructions\nStore in a cool place away from direct sunlight, do not freeze. Refrigerate after opening and consume quickly.\n\n## Cautions and Warnings\n  - Manufactured in a facility that processes products containing milk, buckwheat, peanuts, soybeans, wheat, peaches, tomatoes, sulfites, walnuts, and pine nuts.\n  - Report any substandard or defective food products to 1399.\n  - Do not consume if the product is spoiled.\n  - Do not store or heat in high-temperature areas such as inside a car exposed to direct sunlight due to risk of product damage.\n",
+  "text_length": 1252,
+  "structured_data": {
+    "nutrition_facts": {
+      "serving_size": "Serving size8.45 fl oz",
+      "servings_per_container": "About 1servings per container",
+      "calories": "110",
+      "nutrients": {
+        "0": "Total Fat0 g0%",
+        "1": "Saturated Fat 0 g0%",
+        "2": "TransFat 0 g",
+        "3": "Cholesterol0 mg0%",
+        "4": "Sodium7 mg0%",
+        "5": "Total Carbohydrate28 g9%",
+        "6": "Total Sugars 28 g",
+        "7": "Includes 28 g Added Sugars28%",
+        "8": "Protein0 g"
+      }
+    },
+    "ingredients": [
+      "Purified Water",
+      "High Fructose Corn Syrup",
+      "Sugar",
+      "Carbon Dioxide",
+      "Blend A (Caramel Color IV",
+      "Purified Water",
+      "Artificial Flavor (Cola Flavor))",
+      "Blend B (Phosphoric Acid",
+      "Purified Water",
+      "Caffeine (Flavor Enhancer))"
+    ],
+    "manufacturer": "Lotte Chilsung Beverage Co., Ltd.",
+    "storage": "Store in a cool place away from direct sunlight, do not freeze. Refrigerate after opening and consume quickly.",
+    "cautions": [
+      "Manufactured in a facility that processes products containing milk, buckwheat, peanuts, soybeans, wheat, peaches, tomatoes, sulfites, walnuts, and pine nuts.",
+      "Report any substandard or defective food products to 1399.",
+      "Do not consume if the product is spoiled.",
+      "Do not store or heat in high-temperature areas such as inside a car exposed to direct sunlight due to risk of product damage."
+    ],
+    "product_type": "Carbonated Soft Drink"
+  },
+  "metadata": {
+    "source_file": "html_input\\pepsi.html",
+    "product_type": "Carbonated Soft Drink",
+    "has_nutrition_facts": true,
+    "has_ingredients": true,
+    "ingredient_count": 10
+  }
+}

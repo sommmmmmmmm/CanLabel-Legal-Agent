@@ -1,0 +1,54 @@
+{
+  "file_path": "html_input\\fanta_orange.html",
+  "file_name": "fanta_orange.html",
+  "product_name": "Fanta Orange",
+  "text": "# Product Label Information: Fanta Orange\n\n## Product Type\nCarbonated Soft Drink\n\n## Nutrition Facts\nServing size: Serving size6.4 fl oz\nServings per container: About 1servings per container\nCalories: 84\n\nNutrients:\n  - Total Fat0g0%\n  - Saturated Fat 0g0%\n  - TransFat 0g\n  - Cholesterol0mg0%\n  - Sodium6mg0%\n  - Total Carbohydrate21g6%\n  - Total Sugars 21g\n  - Includes 21g Added Sugars21%\n  - Protein0g\n\n## Ingredients\nPurified Water, Sugar Syrup, Carbon Dioxide, Citric Acid, Gum Arabic, Artificial Flavor Orange Flavor, Sucrose, Sucrose Acetate Isobutyrate, Propylene Glycol, Sunset Yellow FCF, Vitamin C, Sucralose\n\n## Manufacturer\nCoca-Cola Beverage Co., Ltd.\n\n## Storage Instructions\nDo not store in a sealed space inside a car as the product may be damaged.\n\n## Cautions and Warnings\n  - Do not consume if the product is damaged or if the contents are suspected to be altered.\n  - Product exchange: Customer Service 1080-024-5999\n  - Report defective products to 1399 without area code.\n",
+  "text_length": 996,
+  "structured_data": {
+    "nutrition_facts": {
+      "serving_size": "Serving size6.4 fl oz",
+      "servings_per_container": "About 1servings per container",
+      "calories": "84",
+      "nutrients": {
+        "0": "Total Fat0g0%",
+        "1": "Saturated Fat 0g0%",
+        "2": "TransFat 0g",
+        "3": "Cholesterol0mg0%",
+        "4": "Sodium6mg0%",
+        "5": "Total Carbohydrate21g6%",
+        "6": "Total Sugars 21g",
+        "7": "Includes 21g Added Sugars21%",
+        "8": "Protein0g"
+      }
+    },
+    "ingredients": [
+      "Purified Water",
+      "Sugar Syrup",
+      "Carbon Dioxide",
+      "Citric Acid",
+      "Gum Arabic",
+      "Artificial Flavor Orange Flavor",
+      "Sucrose",
+      "Sucrose Acetate Isobutyrate",
+      "Propylene Glycol",
+      "Sunset Yellow FCF",
+      "Vitamin C",
+      "Sucralose"
+    ],
+    "manufacturer": "Coca-Cola Beverage Co., Ltd.",
+    "storage": "Do not store in a sealed space inside a car as the product may be damaged.",
+    "cautions": [
+      "Do not consume if the product is damaged or if the contents are suspected to be altered.",
+      "Product exchange: Customer Service 1080-024-5999",
+      "Report defective products to 1399 without area code."
+    ],
+    "product_type": "Carbonated Soft Drink"
+  },
+  "metadata": {
+    "source_file": "html_input\\fanta_orange.html",
+    "product_type": "Carbonated Soft Drink",
+    "has_nutrition_facts": true,
+    "has_ingredients": true,
+    "ingredient_count": 12
+  }
+}

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FDA 라벨 변환 워크플로우 데모</title>
+    <link rel="stylesheet" href="/static/workflow.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🏷️ FDA 라벨 변환 워크플로우</h1>
+                <p class="subtitle">한국 식품 라벨 → 미국 FDA 규정 자동 변환 시스템</p>
+            </div>
+        </header>
+
+        <!-- 메인 컨텐츠 -->
+        <main class="main-content">
+            <!-- 입력 섹션 -->
+            <section class="input-section card">
+                <div class="card-header">
+                    <h2>📝 한국 라벨 입력</h2>
+                    <button id="loadExampleBtn" class="btn-secondary">예제 불러오기</button>
+                </div>
+                
+                <div class="input-grid">
+                    <!-- 제품 정보 -->
+                    <div class="input-group">
+                        <label for="productName">제품명</label>
+                        <input type="text" id="productName" placeholder="예: 콜라">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="volume">용량</label>
+                        <input type="text" id="volume" placeholder="예: 355ml">
+                    </div>
+                    
+                    <!-- 원재료 -->
+                    <div class="input-group full-width">
+                        <label for="ingredients">원재료명 (쉼표로 구분)</label>
+                        <input type="text" id="ingredients" placeholder="예: 탄산수, 설탕, 카라멜색소, 인산, 천연향료, 카페인">
+                    </div>
+                    
+                    <!-- 영양정보 -->
+                    <div class="input-group full-width">
+                        <label>영양정보 (JSON 형식)</label>
+                        <textarea id="nutritionInfo" rows="10" placeholder='{
+  "serving_size": "1캔",
+  "servings_per_container": 1,
+  "calories": "140kcal",
+  "nutrients": {
+    "탄수화물": "39g",
+    "당류": "39g",
+    "나트륨": "45mg",
+    "단백질": "0g",
+    "지방": "0g"
+  }
+}'></textarea>
+                    </div>
+                </div>
+                
+                <button id="processBtn" class="btn-primary">
+                    <span class="btn-icon">🚀</span>
+                    변환 시작
+                </button>
+            </section>
+
+            <!-- 워크플로우 진행 상황 -->
+            <section id="workflowSection" class="workflow-section card" style="display: none;">
+                <div class="card-header">
+                    <h2>⚙️ 워크플로우 진행 상황</h2>
+                    <div class="progress-info">
+                        <span id="progressText">준비 중...</span>
+                        <span id="totalDuration" class="duration-badge">0ms</span>
+                    </div>
+                </div>
+                
+                <div class="workflow-timeline">
+                    <!-- Step 1 -->
+                    <div class="workflow-step" data-step="1">
+                        <div class="step-indicator">
+                            <div class="step-number">1</div>
+                            <div class="step-line"></div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h3>한글 → 영어 매핑</h3>
+                                <span class="step-status pending">대기중</span>
+                            </div>
+                            <p class="step-description">한글 용어를 FDA 영어 표준으로 변환</p>
+                            <div class="step-result" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="workflow-step" data-step="2">
+                        <div class="step-indicator">
+                            <div class="step-number">2</div>
+                            <div class="step-line"></div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h3>치명적 오류 체크</h3>
+                                <span class="step-status pending">대기중</span>
+                            </div>
+                            <p class="step-description">필수 항목 누락 여부 확인</p>
+                            <div class="step-result" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="workflow-step" data-step="3">
+                        <div class="step-indicator">
+                            <div class="step-number">3</div>
+                            <div class="step-line"></div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h3>⚡ 병렬 처리</h3>
+                                <span class="step-status pending">대기중</span>
+                            </div>
+                            <p class="step-description">오타 검증 + 단위 변환 동시 실행</p>
+                            <div class="step-result" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="workflow-step" data-step="4">
+                        <div class="step-indicator">
+                            <div class="step-number">4</div>
+                            <div class="step-line"></div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h3>결과 병합</h3>
+                                <span class="step-status pending">대기중</span>
+                            </div>
+                            <p class="step-description">검증 및 변환 결과 통합</p>
+                            <div class="step-result" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="workflow-step" data-step="5">
+                        <div class="step-indicator">
+                            <div class="step-number">5</div>
+                            <div class="step-line"></div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h3>📚 RAG 검증</h3>
+                                <span class="step-status pending">대기중</span>
+                            </div>
+                            <p class="step-description">메타데이터 필터링으로 FDA 규정 검색</p>
+                            <div class="step-result" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="workflow-step" data-step="6">
+                        <div class="step-indicator">
+                            <div class="step-number">6</div>
+                            <div class="step-line"></div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h3>🤖 LLM 수정 제안</h3>
+                                <span class="step-status pending">대기중</span>
+                            </div>
+                            <p class="step-description">영어 기반 수정사항 생성</p>
+                            <div class="step-result" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 7 -->
+                    <div class="workflow-step" data-step="7">
+                        <div class="step-indicator">
+                            <div class="step-number">7</div>
+                        </div>
+                        <div class="step-content">
+                            <div class="step-header">
+                                <h3>✅ 최종 FDA 형식 출력</h3>
+                                <span class="step-status pending">대기중</span>
+                            </div>
+                            <p class="step-description">미국 FDA 규정 형식으로 변환 완료</p>
+                            <div class="step-result" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 최종 결과 (맞춤법 검사 스타일) -->
+            <section id="resultSection" class="result-section" style="display: none;">
+                <div class="correction-container">
+                    <!-- 좌측: 원본 문서 -->
+                    <div class="correction-left">
+                        <div class="correction-header">
+                            <h2>📄 원본 라벨</h2>
+                            <button id="resetBtn" class="btn-icon-only" title="새로 시작">🔄</button>
+                        </div>
+                        <div class="original-document" id="originalDocument">
+                            <!-- 하이라이트된 원본 JSON이 표시됩니다 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 우측: 오류 목록 -->
+                    <div class="correction-right">
+                        <div class="correction-header">
+                            <h2>맞춤법/변환 오류 <span id="errorCountBadge" class="error-count">0개</span></h2>
+                        </div>
+                        
+                        <!-- 오류 카드 목록 -->
+                        <div class="error-cards-container" id="errorCardsContainer">
+                            <!-- 오류 카드가 여기에 표시됩니다 -->
+                        </div>
+                        
+                        <!-- 범례 -->
+                        <div class="legend">
+                            <div class="legend-item">
+                                <span class="legend-dot spelling"></span>
+                                <span>오타/매핑 오류</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot unit_conversion"></span>
+                                <span>단위 변환</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-dot modification"></span>
+                                <span>일반 수정</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="result-grid">
+                    <!-- 미국 FDA 라벨 -->
+                    <div class="result-card">
+                        <h3>Nutrition Facts</h3>
+                        <div id="fdaLabel" class="fda-label">
+                            <!-- FDA 라벨이 여기에 표시됩니다 -->
+                        </div>
+                    </div>
+                    
+                    <!-- 처리 통계 -->
+                    <div class="result-card stats-card">
+                        <h3>처리 통계</h3>
+                        <div class="stats-list" id="processingStats">
+                            <!-- 통계가 여기에 표시됩니다 -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 푸터 -->
+        <footer class="footer">
+            <p>
+                <strong>빠르고 정확한 FDA 라벨 변환!</strong> 🚀✨<br>
+                병렬 처리: ~10-15ms | 전체 워크플로우: &lt;1초
+            </p>
+        </footer>
+    </div>
+
+    <script src="/static/workflow.js"></script>
+</body>
+</html>
+
