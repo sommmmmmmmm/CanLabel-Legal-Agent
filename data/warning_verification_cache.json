@@ -1,0 +1,54 @@
+{
+  "ingredient:natural flavor (lemon lime flavor)": {
+    "is_valid": true,
+    "suggestion": null,
+    "confidence": 0.95,
+    "reasoning": "VALID - (parenthetical flavor descriptors are allowed per 21 CFR 101.22)",
+    "tokens": {
+      "input": 189,
+      "output": 18,
+      "total": 207
+    },
+    "cost": 3.9149999999999996e-05,
+    "time_ms": 2588
+  },
+  "ingredient:natual flavors": {
+    "is_valid": false,
+    "suggestion": "Natural Flavors",
+    "confidence": 0.9,
+    "reasoning": "TYPO: Natural Flavors",
+    "tokens": {
+      "input": 183,
+      "output": 5,
+      "total": 188
+    },
+    "cost": 3.0449999999999995e-05,
+    "time_ms": 952
+  },
+  "ingredient:purified water": {
+    "is_valid": true,
+    "suggestion": null,
+    "confidence": 0.95,
+    "reasoning": "VALID",
+    "tokens": {
+      "input": 860,
+      "output": 1,
+      "total": 861
+    },
+    "cost": 0.00012959999999999998,
+    "time_ms": 1807
+  },
+  "ingredient:carbon dioxide": {
+    "is_valid": true,
+    "suggestion": null,
+    "confidence": 0.95,
+    "reasoning": "VALID",
+    "tokens": {
+      "input": 860,
+      "output": 1,
+      "total": 861
+    },
+    "cost": 0.00012959999999999998,
+    "time_ms": 856
+  }
+}

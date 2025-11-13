@@ -1,0 +1,1290 @@
+{
+  "summary": {
+    "product_name": "Chilsung Cidar",
+    "source_html": "unknown.html",
+    "product_type": "Carbonated Soft Drink",
+    "total_errors": 2,
+    "errors": [
+      {
+        "location": {
+          "selector": "ingredients[5]",
+          "element_type": "ingredient"
+        },
+        "info": {
+          "item": "Natural Flavor (Lemon Lime Flavor)",
+          "status": "Valid with legal basis",
+          "severity": "info",
+          "message": "FDA 규정 확인됨: 21 CFR 101.22"
+        },
+        "reference": {
+          "regulation": "21 CFR 101.22",
+          "guidance": "Requirements for declaring flavoring ingredients",
+          "sources": [
+            {
+              "source": "Detailed content requires RAG lookup from PDF documents",
+              "category": "legal"
+            }
+          ]
+        }
+      },
+      {
+        "location": {
+          "selector": "div.nutrition-facts",
+          "element_type": "nutrition-facts"
+        },
+        "incorrect": {
+          "issue": "Total Sugars is required",
+          "severity": "critical",
+          "message": "Total Sugars is required"
+        },
+        "reference": {
+          "regulation": "21 CFR 101.9(c)(6)(iii)",
+          "guidance": "Added sugars must be indented and formatted as 'Includes Xg Added Sugars' with %DV",
+          "sources": [
+            {
+              "source": "21 CFR 101.9 (Nutrition labeling of food)",
+              "category": "legal"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "text_validation": {
+    "spell_check": {
+      "timestamp": "2025-11-12T15:02:37.007321",
+      "product_name": "Chilsung Cidar",
+      "product_type": "Carbonated Soft Drink",
+      "validation_result": {
+        "success": true,
+        "warnings": [
+          {
+            "field": "ingredients[0]",
+            "type": "unknown_term",
+            "severity": "medium",
+            "original": "Purified Water",
+            "message": "'Purified Water' not found in dictionary (LLM disabled)"
+          },
+          {
+            "field": "ingredients[3]",
+            "type": "unknown_term",
+            "severity": "medium",
+            "original": "Carbon Dioxide",
+            "message": "'Carbon Dioxide' not found in dictionary (LLM disabled)"
+          },
+          {
+            "field": "ingredients[5]",
+            "type": "unknown_term",
+            "severity": "medium",
+            "original": "Natural Flavor (Lemon Lime Flavor)",
+            "message": "'Natural Flavor (Lemon Lime Flavor)' not found in dictionary (LLM disabled)"
+          }
+        ],
+        "total_warnings": 3,
+        "stats": {
+          "total_checks": 3,
+          "dictionary_hits": 3,
+          "llm_calls": 0,
+          "cache_hits": 0,
+          "total_cost_usd": 0.0,
+          "avg_time_ms": 0,
+          "cache_rate": 0.0
+        },
+        "duration_ms": 0
+      },
+      "original_ingredients": [
+        "Purified Water",
+        "High Fructose Corn Syrup",
+        "Sugar",
+        "Carbon Dioxide",
+        "Citric Acid",
+        "Natural Flavor (Lemon Lime Flavor)"
+      ],
+      "structured_data": {
+        "nutrition_facts": {
+          "serving_size": "Serving size 8.45 fl oz",
+          "servings_per_container": "About 1 servings per container",
+          "calories": "110",
+          "nutrients": {
+            "Total Fat": {
+              "amount": "0g",
+              "daily_value": "0%"
+            },
+            "Sodium": {
+              "amount": "6mg",
+              "daily_value": "0%"
+            },
+            "Total Carbohydrate": {
+              "amount": "28g",
+              "daily_value": "9%"
+            },
+            "Total": {
+              "amount": "Sugars 27g",
+              "daily_value": null
+            },
+            "Includes": {
+              "amount": "27g Added Sugars",
+              "daily_value": "27%"
+            },
+            "Protein": {
+              "amount": "0g",
+              "daily_value": null
+            }
+          }
+        },
+        "ingredients": [
+          "Purified Water",
+          "High Fructose Corn Syrup",
+          "Sugar",
+          "Carbon Dioxide",
+          "Citric Acid",
+          "Natural Flavor (Lemon Lime Flavor)"
+        ],
+        "manufacturer": "Lotte Chilsung Beverage Co., Ltd.",
+        "storage": "Store in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.",
+        "cautions": [
+          "Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.",
+          "Report any substandard or defective food: Call 1399 without area code.",
+          "Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).",
+          "Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase."
+        ],
+        "product_type": "Carbonated Soft Drink",
+        "best_before": "See bottom of the can"
+      }
+    },
+    "llm_verify": {
+      "timestamp": "2025-11-12T15:02:38.601715",
+      "product_name": "Chilsung Cidar",
+      "product_type": "Carbonated Soft Drink",
+      "total_warnings": 3,
+      "verification_result": {
+        "success": true,
+        "total_warnings": 3,
+        "verified_warnings": [
+          {
+            "field": "ingredients[0]",
+            "type": "unknown_term",
+            "severity": "medium",
+            "original": "Purified Water",
+            "message": "'Purified Water' not found in dictionary (LLM disabled)",
+            "llm_verification": {
+              "is_valid": true,
+              "suggestion": null,
+              "confidence": 0.95,
+              "source": "cache",
+              "reasoning": "VALID"
+            }
+          },
+          {
+            "field": "ingredients[3]",
+            "type": "unknown_term",
+            "severity": "medium",
+            "original": "Carbon Dioxide",
+            "message": "'Carbon Dioxide' not found in dictionary (LLM disabled)",
+            "llm_verification": {
+              "is_valid": true,
+              "suggestion": null,
+              "confidence": 0.95,
+              "source": "cache",
+              "reasoning": "VALID"
+            }
+          },
+          {
+            "field": "ingredients[5]",
+            "type": "unknown_term",
+            "severity": "medium",
+            "original": "Natural Flavor (Lemon Lime Flavor)",
+            "message": "'Natural Flavor (Lemon Lime Flavor)' not found in dictionary (LLM disabled)",
+            "llm_verification": {
+              "is_valid": true,
+              "suggestion": null,
+              "confidence": 0.95,
+              "source": "cache",
+              "reasoning": "VALID - (parenthetical flavor descriptors are allowed per 21 CFR 101.22)"
+            }
+          }
+        ],
+        "stats": {
+          "total_warnings": 3,
+          "verified_valid": 0,
+          "verified_typo": 0,
+          "llm_calls": 0,
+          "cache_hits": 3,
+          "total_cost_usd": 0.0,
+          "total_time_ms": 20,
+          "avg_time_per_call_ms": 0
+        },
+        "duration_ms": 20
+      },
+      "original_data": {
+        "timestamp": "2025-11-12T15:02:37.007321",
+        "product_name": "Chilsung Cidar",
+        "product_type": "Carbonated Soft Drink",
+        "validation_result": {
+          "success": true,
+          "warnings": [
+            {
+              "field": "ingredients[0]",
+              "type": "unknown_term",
+              "severity": "medium",
+              "original": "Purified Water",
+              "message": "'Purified Water' not found in dictionary (LLM disabled)"
+            },
+            {
+              "field": "ingredients[3]",
+              "type": "unknown_term",
+              "severity": "medium",
+              "original": "Carbon Dioxide",
+              "message": "'Carbon Dioxide' not found in dictionary (LLM disabled)"
+            },
+            {
+              "field": "ingredients[5]",
+              "type": "unknown_term",
+              "severity": "medium",
+              "original": "Natural Flavor (Lemon Lime Flavor)",
+              "message": "'Natural Flavor (Lemon Lime Flavor)' not found in dictionary (LLM disabled)"
+            }
+          ],
+          "total_warnings": 3,
+          "stats": {
+            "total_checks": 3,
+            "dictionary_hits": 3,
+            "llm_calls": 0,
+            "cache_hits": 0,
+            "total_cost_usd": 0.0,
+            "avg_time_ms": 0,
+            "cache_rate": 0.0
+          },
+          "duration_ms": 0
+        },
+        "original_ingredients": [
+          "Purified Water",
+          "High Fructose Corn Syrup",
+          "Sugar",
+          "Carbon Dioxide",
+          "Citric Acid",
+          "Natural Flavor (Lemon Lime Flavor)"
+        ],
+        "structured_data": {
+          "nutrition_facts": {
+            "serving_size": "Serving size 8.45 fl oz",
+            "servings_per_container": "About 1 servings per container",
+            "calories": "110",
+            "nutrients": {
+              "Total Fat": {
+                "amount": "0g",
+                "daily_value": "0%"
+              },
+              "Sodium": {
+                "amount": "6mg",
+                "daily_value": "0%"
+              },
+              "Total Carbohydrate": {
+                "amount": "28g",
+                "daily_value": "9%"
+              },
+              "Total": {
+                "amount": "Sugars 27g",
+                "daily_value": null
+              },
+              "Includes": {
+                "amount": "27g Added Sugars",
+                "daily_value": "27%"
+              },
+              "Protein": {
+                "amount": "0g",
+                "daily_value": null
+              }
+            }
+          },
+          "ingredients": [
+            "Purified Water",
+            "High Fructose Corn Syrup",
+            "Sugar",
+            "Carbon Dioxide",
+            "Citric Acid",
+            "Natural Flavor (Lemon Lime Flavor)"
+          ],
+          "manufacturer": "Lotte Chilsung Beverage Co., Ltd.",
+          "storage": "Store in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.",
+          "cautions": [
+            "Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.",
+            "Report any substandard or defective food: Call 1399 without area code.",
+            "Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).",
+            "Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase."
+          ],
+          "product_type": "Carbonated Soft Drink",
+          "best_before": "See bottom of the can"
+        }
+      }
+    },
+    "legal_ref": {
+      "timestamp": "2025-11-12T15:02:38.629718",
+      "product_name": "Chilsung Cidar",
+      "product_type": "Carbonated Soft Drink",
+      "legal_verification": {
+        "success": true,
+        "verified_items": [
+          {
+            "field": "ingredients[0]",
+            "type": "unknown_term",
+            "severity": "medium",
+            "original": "Purified Water",
+            "message": "'Purified Water' not found in dictionary (LLM disabled)",
+            "llm_verification": {
+              "is_valid": true,
+              "suggestion": null,
+              "confidence": 0.95,
+              "source": "cache",
+              "reasoning": "VALID"
+            },
+            "legal_references": {
+              "found": false,
+              "message": "No CFR reference mentioned in LLM reasoning"
+            }
+          },
+          {
+            "field": "ingredients[3]",
+            "type": "unknown_term",
+            "severity": "medium",
+            "original": "Carbon Dioxide",
+            "message": "'Carbon Dioxide' not found in dictionary (LLM disabled)",
+            "llm_verification": {
+              "is_valid": true,
+              "suggestion": null,
+              "confidence": 0.95,
+              "source": "cache",
+              "reasoning": "VALID"
+            },
+            "legal_references": {
+              "found": false,
+              "message": "No CFR reference mentioned in LLM reasoning"
+            }
+          },
+          {
+            "field": "ingredients[5]",
+            "type": "unknown_term",
+            "severity": "medium",
+            "original": "Natural Flavor (Lemon Lime Flavor)",
+            "message": "'Natural Flavor (Lemon Lime Flavor)' not found in dictionary (LLM disabled)",
+            "llm_verification": {
+              "is_valid": true,
+              "suggestion": null,
+              "confidence": 0.95,
+              "source": "cache",
+              "reasoning": "VALID - (parenthetical flavor descriptors are allowed per 21 CFR 101.22)"
+            },
+            "legal_references": {
+              "found": true,
+              "cfr_codes": [
+                "21 CFR 101.22"
+              ],
+              "details": [
+                {
+                  "cfr_code": "21 CFR 101.22",
+                  "source": "mapping",
+                  "title": "Foods; labeling of spices, flavorings, colorings and chemical preservatives",
+                  "summary": "Requirements for declaring flavoring ingredients",
+                  "key_points": [
+                    "Natural and artificial flavors can be declared collectively",
+                    "Parenthetical flavor descriptors are allowed (e.g., 'Natural Flavor (Lemon)')",
+                    "Specific flavor source disclosure is optional"
+                  ],
+                  "note": "Detailed content requires RAG lookup from PDF documents"
+                }
+              ]
+            }
+          }
+        ],
+        "stats": {
+          "total_items": 3,
+          "cfr_references_found": 1,
+          "rag_lookups": 0,
+          "mapping_lookups": 1
+        }
+      },
+      "step4_data": {
+        "timestamp": "2025-11-12T15:02:38.601715",
+        "product_name": "Chilsung Cidar",
+        "product_type": "Carbonated Soft Drink",
+        "total_warnings": 3,
+        "verification_result": {
+          "success": true,
+          "total_warnings": 3,
+          "verified_warnings": [
+            {
+              "field": "ingredients[0]",
+              "type": "unknown_term",
+              "severity": "medium",
+              "original": "Purified Water",
+              "message": "'Purified Water' not found in dictionary (LLM disabled)",
+              "llm_verification": {
+                "is_valid": true,
+                "suggestion": null,
+                "confidence": 0.95,
+                "source": "cache",
+                "reasoning": "VALID"
+              }
+            },
+            {
+              "field": "ingredients[3]",
+              "type": "unknown_term",
+              "severity": "medium",
+              "original": "Carbon Dioxide",
+              "message": "'Carbon Dioxide' not found in dictionary (LLM disabled)",
+              "llm_verification": {
+                "is_valid": true,
+                "suggestion": null,
+                "confidence": 0.95,
+                "source": "cache",
+                "reasoning": "VALID"
+              }
+            },
+            {
+              "field": "ingredients[5]",
+              "type": "unknown_term",
+              "severity": "medium",
+              "original": "Natural Flavor (Lemon Lime Flavor)",
+              "message": "'Natural Flavor (Lemon Lime Flavor)' not found in dictionary (LLM disabled)",
+              "llm_verification": {
+                "is_valid": true,
+                "suggestion": null,
+                "confidence": 0.95,
+                "source": "cache",
+                "reasoning": "VALID - (parenthetical flavor descriptors are allowed per 21 CFR 101.22)"
+              }
+            }
+          ],
+          "stats": {
+            "total_warnings": 3,
+            "verified_valid": 0,
+            "verified_typo": 0,
+            "llm_calls": 0,
+            "cache_hits": 3,
+            "total_cost_usd": 0.0,
+            "total_time_ms": 20,
+            "avg_time_per_call_ms": 0
+          },
+          "duration_ms": 20
+        },
+        "original_data": {
+          "timestamp": "2025-11-12T15:02:37.007321",
+          "product_name": "Chilsung Cidar",
+          "product_type": "Carbonated Soft Drink",
+          "validation_result": {
+            "success": true,
+            "warnings": [
+              {
+                "field": "ingredients[0]",
+                "type": "unknown_term",
+                "severity": "medium",
+                "original": "Purified Water",
+                "message": "'Purified Water' not found in dictionary (LLM disabled)"
+              },
+              {
+                "field": "ingredients[3]",
+                "type": "unknown_term",
+                "severity": "medium",
+                "original": "Carbon Dioxide",
+                "message": "'Carbon Dioxide' not found in dictionary (LLM disabled)"
+              },
+              {
+                "field": "ingredients[5]",
+                "type": "unknown_term",
+                "severity": "medium",
+                "original": "Natural Flavor (Lemon Lime Flavor)",
+                "message": "'Natural Flavor (Lemon Lime Flavor)' not found in dictionary (LLM disabled)"
+              }
+            ],
+            "total_warnings": 3,
+            "stats": {
+              "total_checks": 3,
+              "dictionary_hits": 3,
+              "llm_calls": 0,
+              "cache_hits": 0,
+              "total_cost_usd": 0.0,
+              "avg_time_ms": 0,
+              "cache_rate": 0.0
+            },
+            "duration_ms": 0
+          },
+          "original_ingredients": [
+            "Purified Water",
+            "High Fructose Corn Syrup",
+            "Sugar",
+            "Carbon Dioxide",
+            "Citric Acid",
+            "Natural Flavor (Lemon Lime Flavor)"
+          ],
+          "structured_data": {
+            "nutrition_facts": {
+              "serving_size": "Serving size 8.45 fl oz",
+              "servings_per_container": "About 1 servings per container",
+              "calories": "110",
+              "nutrients": {
+                "Total Fat": {
+                  "amount": "0g",
+                  "daily_value": "0%"
+                },
+                "Sodium": {
+                  "amount": "6mg",
+                  "daily_value": "0%"
+                },
+                "Total Carbohydrate": {
+                  "amount": "28g",
+                  "daily_value": "9%"
+                },
+                "Total": {
+                  "amount": "Sugars 27g",
+                  "daily_value": null
+                },
+                "Includes": {
+                  "amount": "27g Added Sugars",
+                  "daily_value": "27%"
+                },
+                "Protein": {
+                  "amount": "0g",
+                  "daily_value": null
+                }
+              }
+            },
+            "ingredients": [
+              "Purified Water",
+              "High Fructose Corn Syrup",
+              "Sugar",
+              "Carbon Dioxide",
+              "Citric Acid",
+              "Natural Flavor (Lemon Lime Flavor)"
+            ],
+            "manufacturer": "Lotte Chilsung Beverage Co., Ltd.",
+            "storage": "Store in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.",
+            "cautions": [
+              "Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.",
+              "Report any substandard or defective food: Call 1399 without area code.",
+              "Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).",
+              "Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase."
+            ],
+            "product_type": "Carbonated Soft Drink",
+            "best_before": "See bottom of the can"
+          }
+        }
+      }
+    }
+  },
+  "number_validation": {
+    "unit_conversion": {
+      "success": true,
+      "converted_data": {
+        "product_name": "Chilsung Cidar",
+        "nutrition_info": {
+          "serving_size": "8.45 fl oz",
+          "serving_size_ml": 250,
+          "calories": 110,
+          "nutrients": {
+            "Total Fat": "0g",
+            "Sodium": "6mg",
+            "Total Carbohydrate": "28g",
+            "Total": "Sugars 27g",
+            "Includes": "27g",
+            "Protein": "0g"
+          }
+        },
+        "serving_info": {
+          "serving_size": "Serving size 8.45 fl oz",
+          "servings_per_container": "About 1 servings per container"
+        },
+        "detected_product_type": "carbonated_beverage"
+      },
+      "conversions": [
+        {
+          "field": "serving_size",
+          "original": "Serving size 8.45 fl oz",
+          "converted": "8.45 fl oz (250ml)",
+          "racc_applied": true,
+          "racc_value": 8.45,
+          "note": "FDA RACC for carbonated_beverage"
+        },
+        {
+          "field": "calories",
+          "original": "110",
+          "converted": "110 calories",
+          "note": "kcal = calories (동일)"
+        },
+        {
+          "field": "nutrients.Total Fat",
+          "original": "Total Fat: 0g",
+          "converted": "Total Fat: 0g"
+        },
+        {
+          "field": "nutrients.Sodium",
+          "original": "Sodium: 6mg",
+          "converted": "Sodium: 6mg"
+        },
+        {
+          "field": "nutrients.Total Carbohydrate",
+          "original": "Total Carbohydrate: 28g",
+          "converted": "Total Carbohydrate: 28g"
+        },
+        {
+          "field": "nutrients.Includes",
+          "original": "Includes: 27g Added Sugars",
+          "converted": "Includes: 27g"
+        },
+        {
+          "field": "nutrients.Protein",
+          "original": "Protein: 0g",
+          "converted": "Protein: 0g"
+        }
+      ],
+      "errors": [],
+      "warnings": [
+        {
+          "field": "nutrients.Total",
+          "message": "영양소 값 형식을 파싱할 수 없습니다: Sugars 27g",
+          "severity": "warning"
+        }
+      ],
+      "summary": {
+        "total_conversions": 7,
+        "error_count": 0,
+        "warning_count": 1
+      },
+      "timestamp": "2025-11-12T15:02:38.644915",
+      "original_data": {
+        "file_path": "html_input\\chilsung_cidar.html",
+        "file_name": "chilsung_cidar.html",
+        "product_name": "Chilsung Cidar",
+        "text": "# Product Label Information: Chilsung Cidar\n\n## Product Type\nCarbonated Soft Drink\n\n## Nutrition Facts\nServing size: Serving size 8.45 fl oz\nServings per container: About 1 servings per container\nCalories: 110\n\nNutrients:\n  - Total Fat: 0g (0% DV)\n  - Sodium: 6mg (0% DV)\n  - Total Carbohydrate: 28g (9% DV)\n  - Total: Sugars 27g\n  - Includes: 27g Added Sugars (27% DV)\n  - Protein: 0g\n\n## Ingredients\nPurified Water, High Fructose Corn Syrup, Sugar, Carbon Dioxide, Citric Acid, Natural Flavor (Lemon Lime Flavor)\n\n## Manufacturer\nLotte Chilsung Beverage Co., Ltd.\n\n## Storage Instructions\nStore in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.\n\n## Cautions and Warnings\n  - Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.\n  - Report any substandard or defective food: Call 1399 without area code.\n  - Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).\n  - Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase.\n\n## Best Before\nSee bottom of the can\n",
+        "text_length": 1227,
+        "structured_data": {
+          "nutrition_facts": {
+            "serving_size": "Serving size 8.45 fl oz",
+            "servings_per_container": "About 1 servings per container",
+            "calories": "110",
+            "nutrients": {
+              "Total Fat": {
+                "amount": "0g",
+                "daily_value": "0%"
+              },
+              "Sodium": {
+                "amount": "6mg",
+                "daily_value": "0%"
+              },
+              "Total Carbohydrate": {
+                "amount": "28g",
+                "daily_value": "9%"
+              },
+              "Total": {
+                "amount": "Sugars 27g",
+                "daily_value": null
+              },
+              "Includes": {
+                "amount": "27g Added Sugars",
+                "daily_value": "27%"
+              },
+              "Protein": {
+                "amount": "0g",
+                "daily_value": null
+              }
+            }
+          },
+          "ingredients": [
+            "Purified Water",
+            "High Fructose Corn Syrup",
+            "Sugar",
+            "Carbon Dioxide",
+            "Citric Acid",
+            "Natural Flavor (Lemon Lime Flavor)"
+          ],
+          "manufacturer": "Lotte Chilsung Beverage Co., Ltd.",
+          "storage": "Store in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.",
+          "cautions": [
+            "Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.",
+            "Report any substandard or defective food: Call 1399 without area code.",
+            "Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).",
+            "Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase."
+          ],
+          "product_type": "Carbonated Soft Drink",
+          "best_before": "See bottom of the can"
+        },
+        "metadata": {
+          "source_file": "html_input\\chilsung_cidar.html",
+          "product_type": "Carbonated Soft Drink",
+          "has_nutrition_facts": true,
+          "has_ingredients": true,
+          "ingredient_count": 6
+        }
+      }
+    },
+    "nutrients": {
+      "timestamp": "2025-11-12T15:02:38.652564",
+      "result": {
+        "success": false,
+        "errors": [
+          {
+            "field": "nutrients.Calories",
+            "type": "missing_required",
+            "severity": "critical",
+            "message": "Calories is required by FDA but missing",
+            "nutrient": "Calories",
+            "action": "ADD"
+          },
+          {
+            "field": "nutrients.Saturated Fat",
+            "type": "missing_required",
+            "severity": "critical",
+            "message": "Saturated Fat is required by FDA but missing",
+            "nutrient": "Saturated Fat",
+            "action": "ADD"
+          },
+          {
+            "field": "nutrients.Trans Fat",
+            "type": "missing_required",
+            "severity": "critical",
+            "message": "Trans Fat is required by FDA but missing",
+            "nutrient": "Trans Fat",
+            "action": "ADD"
+          },
+          {
+            "field": "nutrients.Cholesterol",
+            "type": "missing_required",
+            "severity": "critical",
+            "message": "Cholesterol is required by FDA but missing",
+            "nutrient": "Cholesterol",
+            "action": "ADD"
+          },
+          {
+            "field": "nutrients.Dietary Fiber",
+            "type": "missing_required",
+            "severity": "critical",
+            "message": "Dietary Fiber is required by FDA but missing",
+            "nutrient": "Dietary Fiber",
+            "action": "ADD"
+          },
+          {
+            "field": "nutrients.Total Sugars",
+            "type": "missing_required",
+            "severity": "critical",
+            "message": "Total Sugars is required by FDA but missing",
+            "nutrient": "Total Sugars",
+            "action": "ADD"
+          },
+          {
+            "field": "nutrients.Added Sugars",
+            "type": "missing_required",
+            "severity": "critical",
+            "message": "Added Sugars is required by FDA but missing",
+            "nutrient": "Added Sugars",
+            "action": "ADD"
+          },
+          {
+            "field": "nutrients.Vitamin D",
+            "type": "missing_required",
+            "severity": "critical",
+            "message": "Vitamin D is required by FDA but missing",
+            "nutrient": "Vitamin D",
+            "action": "ADD"
+          },
+          {
+            "field": "nutrients.Calcium",
+            "type": "missing_required",
+            "severity": "critical",
+            "message": "Calcium is required by FDA but missing",
+            "nutrient": "Calcium",
+            "action": "ADD"
+          },
+          {
+            "field": "nutrients.Iron",
+            "type": "missing_required",
+            "severity": "critical",
+            "message": "Iron is required by FDA but missing",
+            "nutrient": "Iron",
+            "action": "ADD"
+          },
+          {
+            "field": "nutrients.Potassium",
+            "type": "missing_required",
+            "severity": "critical",
+            "message": "Potassium is required by FDA but missing",
+            "nutrient": "Potassium",
+            "action": "ADD"
+          }
+        ],
+        "warnings": [],
+        "missing_required": [
+          "Calories",
+          "Saturated Fat",
+          "Trans Fat",
+          "Cholesterol",
+          "Dietary Fiber",
+          "Total Sugars",
+          "Added Sugars",
+          "Vitamin D",
+          "Calcium",
+          "Iron",
+          "Potassium"
+        ],
+        "total_issues": 11
+      },
+      "converted_data": {
+        "success": true,
+        "converted_data": {
+          "product_name": "Chilsung Cidar",
+          "nutrition_info": {
+            "serving_size": "8.45 fl oz",
+            "serving_size_ml": 250,
+            "calories": 110,
+            "nutrients": {
+              "Total Fat": "0g",
+              "Sodium": "6mg",
+              "Total Carbohydrate": "28g",
+              "Total": "Sugars 27g",
+              "Includes": "27g",
+              "Protein": "0g"
+            }
+          },
+          "serving_info": {
+            "serving_size": "Serving size 8.45 fl oz",
+            "servings_per_container": "About 1 servings per container"
+          },
+          "detected_product_type": "carbonated_beverage"
+        },
+        "conversions": [
+          {
+            "field": "serving_size",
+            "original": "Serving size 8.45 fl oz",
+            "converted": "8.45 fl oz (250ml)",
+            "racc_applied": true,
+            "racc_value": 8.45,
+            "note": "FDA RACC for carbonated_beverage"
+          },
+          {
+            "field": "calories",
+            "original": "110",
+            "converted": "110 calories",
+            "note": "kcal = calories (동일)"
+          },
+          {
+            "field": "nutrients.Total Fat",
+            "original": "Total Fat: 0g",
+            "converted": "Total Fat: 0g"
+          },
+          {
+            "field": "nutrients.Sodium",
+            "original": "Sodium: 6mg",
+            "converted": "Sodium: 6mg"
+          },
+          {
+            "field": "nutrients.Total Carbohydrate",
+            "original": "Total Carbohydrate: 28g",
+            "converted": "Total Carbohydrate: 28g"
+          },
+          {
+            "field": "nutrients.Includes",
+            "original": "Includes: 27g Added Sugars",
+            "converted": "Includes: 27g"
+          },
+          {
+            "field": "nutrients.Protein",
+            "original": "Protein: 0g",
+            "converted": "Protein: 0g"
+          }
+        ],
+        "errors": [],
+        "warnings": [
+          {
+            "field": "nutrients.Total",
+            "message": "영양소 값 형식을 파싱할 수 없습니다: Sugars 27g",
+            "severity": "warning"
+          }
+        ],
+        "summary": {
+          "total_conversions": 7,
+          "error_count": 0,
+          "warning_count": 1
+        },
+        "timestamp": "2025-11-12T15:02:38.644915",
+        "original_data": {
+          "file_path": "html_input\\chilsung_cidar.html",
+          "file_name": "chilsung_cidar.html",
+          "product_name": "Chilsung Cidar",
+          "text": "# Product Label Information: Chilsung Cidar\n\n## Product Type\nCarbonated Soft Drink\n\n## Nutrition Facts\nServing size: Serving size 8.45 fl oz\nServings per container: About 1 servings per container\nCalories: 110\n\nNutrients:\n  - Total Fat: 0g (0% DV)\n  - Sodium: 6mg (0% DV)\n  - Total Carbohydrate: 28g (9% DV)\n  - Total: Sugars 27g\n  - Includes: 27g Added Sugars (27% DV)\n  - Protein: 0g\n\n## Ingredients\nPurified Water, High Fructose Corn Syrup, Sugar, Carbon Dioxide, Citric Acid, Natural Flavor (Lemon Lime Flavor)\n\n## Manufacturer\nLotte Chilsung Beverage Co., Ltd.\n\n## Storage Instructions\nStore in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.\n\n## Cautions and Warnings\n  - Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.\n  - Report any substandard or defective food: Call 1399 without area code.\n  - Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).\n  - Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase.\n\n## Best Before\nSee bottom of the can\n",
+          "text_length": 1227,
+          "structured_data": {
+            "nutrition_facts": {
+              "serving_size": "Serving size 8.45 fl oz",
+              "servings_per_container": "About 1 servings per container",
+              "calories": "110",
+              "nutrients": {
+                "Total Fat": {
+                  "amount": "0g",
+                  "daily_value": "0%"
+                },
+                "Sodium": {
+                  "amount": "6mg",
+                  "daily_value": "0%"
+                },
+                "Total Carbohydrate": {
+                  "amount": "28g",
+                  "daily_value": "9%"
+                },
+                "Total": {
+                  "amount": "Sugars 27g",
+                  "daily_value": null
+                },
+                "Includes": {
+                  "amount": "27g Added Sugars",
+                  "daily_value": "27%"
+                },
+                "Protein": {
+                  "amount": "0g",
+                  "daily_value": null
+                }
+              }
+            },
+            "ingredients": [
+              "Purified Water",
+              "High Fructose Corn Syrup",
+              "Sugar",
+              "Carbon Dioxide",
+              "Citric Acid",
+              "Natural Flavor (Lemon Lime Flavor)"
+            ],
+            "manufacturer": "Lotte Chilsung Beverage Co., Ltd.",
+            "storage": "Store in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.",
+            "cautions": [
+              "Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.",
+              "Report any substandard or defective food: Call 1399 without area code.",
+              "Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).",
+              "Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase."
+            ],
+            "product_type": "Carbonated Soft Drink",
+            "best_before": "See bottom of the can"
+          },
+          "metadata": {
+            "source_file": "html_input\\chilsung_cidar.html",
+            "product_type": "Carbonated Soft Drink",
+            "has_nutrition_facts": true,
+            "has_ingredients": true,
+            "ingredient_count": 6
+          }
+        }
+      }
+    },
+    "calculation": {
+      "timestamp": "2025-11-12T15:02:38.669530",
+      "result": {
+        "success": true,
+        "errors": [],
+        "warnings": [],
+        "total_issues": 0
+      },
+      "converted_data": {
+        "success": true,
+        "converted_data": {
+          "product_name": "Chilsung Cidar",
+          "nutrition_info": {
+            "serving_size": "8.45 fl oz",
+            "serving_size_ml": 250,
+            "calories": 110,
+            "nutrients": {
+              "Total Fat": "0g",
+              "Sodium": "6mg",
+              "Total Carbohydrate": "28g",
+              "Total": "Sugars 27g",
+              "Includes": "27g",
+              "Protein": "0g"
+            }
+          },
+          "serving_info": {
+            "serving_size": "Serving size 8.45 fl oz",
+            "servings_per_container": "About 1 servings per container"
+          },
+          "detected_product_type": "carbonated_beverage"
+        },
+        "conversions": [
+          {
+            "field": "serving_size",
+            "original": "Serving size 8.45 fl oz",
+            "converted": "8.45 fl oz (250ml)",
+            "racc_applied": true,
+            "racc_value": 8.45,
+            "note": "FDA RACC for carbonated_beverage"
+          },
+          {
+            "field": "calories",
+            "original": "110",
+            "converted": "110 calories",
+            "note": "kcal = calories (동일)"
+          },
+          {
+            "field": "nutrients.Total Fat",
+            "original": "Total Fat: 0g",
+            "converted": "Total Fat: 0g"
+          },
+          {
+            "field": "nutrients.Sodium",
+            "original": "Sodium: 6mg",
+            "converted": "Sodium: 6mg"
+          },
+          {
+            "field": "nutrients.Total Carbohydrate",
+            "original": "Total Carbohydrate: 28g",
+            "converted": "Total Carbohydrate: 28g"
+          },
+          {
+            "field": "nutrients.Includes",
+            "original": "Includes: 27g Added Sugars",
+            "converted": "Includes: 27g"
+          },
+          {
+            "field": "nutrients.Protein",
+            "original": "Protein: 0g",
+            "converted": "Protein: 0g"
+          }
+        ],
+        "errors": [],
+        "warnings": [
+          {
+            "field": "nutrients.Total",
+            "message": "영양소 값 형식을 파싱할 수 없습니다: Sugars 27g",
+            "severity": "warning"
+          }
+        ],
+        "summary": {
+          "total_conversions": 7,
+          "error_count": 0,
+          "warning_count": 1
+        },
+        "timestamp": "2025-11-12T15:02:38.644915",
+        "original_data": {
+          "file_path": "html_input\\chilsung_cidar.html",
+          "file_name": "chilsung_cidar.html",
+          "product_name": "Chilsung Cidar",
+          "text": "# Product Label Information: Chilsung Cidar\n\n## Product Type\nCarbonated Soft Drink\n\n## Nutrition Facts\nServing size: Serving size 8.45 fl oz\nServings per container: About 1 servings per container\nCalories: 110\n\nNutrients:\n  - Total Fat: 0g (0% DV)\n  - Sodium: 6mg (0% DV)\n  - Total Carbohydrate: 28g (9% DV)\n  - Total: Sugars 27g\n  - Includes: 27g Added Sugars (27% DV)\n  - Protein: 0g\n\n## Ingredients\nPurified Water, High Fructose Corn Syrup, Sugar, Carbon Dioxide, Citric Acid, Natural Flavor (Lemon Lime Flavor)\n\n## Manufacturer\nLotte Chilsung Beverage Co., Ltd.\n\n## Storage Instructions\nStore in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.\n\n## Cautions and Warnings\n  - Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.\n  - Report any substandard or defective food: Call 1399 without area code.\n  - Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).\n  - Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase.\n\n## Best Before\nSee bottom of the can\n",
+          "text_length": 1227,
+          "structured_data": {
+            "nutrition_facts": {
+              "serving_size": "Serving size 8.45 fl oz",
+              "servings_per_container": "About 1 servings per container",
+              "calories": "110",
+              "nutrients": {
+                "Total Fat": {
+                  "amount": "0g",
+                  "daily_value": "0%"
+                },
+                "Sodium": {
+                  "amount": "6mg",
+                  "daily_value": "0%"
+                },
+                "Total Carbohydrate": {
+                  "amount": "28g",
+                  "daily_value": "9%"
+                },
+                "Total": {
+                  "amount": "Sugars 27g",
+                  "daily_value": null
+                },
+                "Includes": {
+                  "amount": "27g Added Sugars",
+                  "daily_value": "27%"
+                },
+                "Protein": {
+                  "amount": "0g",
+                  "daily_value": null
+                }
+              }
+            },
+            "ingredients": [
+              "Purified Water",
+              "High Fructose Corn Syrup",
+              "Sugar",
+              "Carbon Dioxide",
+              "Citric Acid",
+              "Natural Flavor (Lemon Lime Flavor)"
+            ],
+            "manufacturer": "Lotte Chilsung Beverage Co., Ltd.",
+            "storage": "Store in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.",
+            "cautions": [
+              "Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.",
+              "Report any substandard or defective food: Call 1399 without area code.",
+              "Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).",
+              "Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase."
+            ],
+            "product_type": "Carbonated Soft Drink",
+            "best_before": "See bottom of the can"
+          },
+          "metadata": {
+            "source_file": "html_input\\chilsung_cidar.html",
+            "product_type": "Carbonated Soft Drink",
+            "has_nutrition_facts": true,
+            "has_ingredients": true,
+            "ingredient_count": 6
+          }
+        }
+      }
+    },
+    "sugars": {
+      "timestamp": "2025-11-12T15:02:38.713287",
+      "result": {
+        "success": false,
+        "errors": [
+          {
+            "field": "nutrients.Total Sugars",
+            "type": "missing_required",
+            "severity": "critical",
+            "message": "Total Sugars is required"
+          }
+        ],
+        "warnings": [],
+        "formatted_display": null,
+        "total_issues": 1
+      },
+      "converted_data": {
+        "success": true,
+        "converted_data": {
+          "product_name": "Chilsung Cidar",
+          "nutrition_info": {
+            "serving_size": "8.45 fl oz",
+            "serving_size_ml": 250,
+            "calories": 110,
+            "nutrients": {
+              "Total Fat": "0g",
+              "Sodium": "6mg",
+              "Total Carbohydrate": "28g",
+              "Total": "Sugars 27g",
+              "Includes": "27g",
+              "Protein": "0g"
+            }
+          },
+          "serving_info": {
+            "serving_size": "Serving size 8.45 fl oz",
+            "servings_per_container": "About 1 servings per container"
+          },
+          "detected_product_type": "carbonated_beverage"
+        },
+        "conversions": [
+          {
+            "field": "serving_size",
+            "original": "Serving size 8.45 fl oz",
+            "converted": "8.45 fl oz (250ml)",
+            "racc_applied": true,
+            "racc_value": 8.45,
+            "note": "FDA RACC for carbonated_beverage"
+          },
+          {
+            "field": "calories",
+            "original": "110",
+            "converted": "110 calories",
+            "note": "kcal = calories (동일)"
+          },
+          {
+            "field": "nutrients.Total Fat",
+            "original": "Total Fat: 0g",
+            "converted": "Total Fat: 0g"
+          },
+          {
+            "field": "nutrients.Sodium",
+            "original": "Sodium: 6mg",
+            "converted": "Sodium: 6mg"
+          },
+          {
+            "field": "nutrients.Total Carbohydrate",
+            "original": "Total Carbohydrate: 28g",
+            "converted": "Total Carbohydrate: 28g"
+          },
+          {
+            "field": "nutrients.Includes",
+            "original": "Includes: 27g Added Sugars",
+            "converted": "Includes: 27g"
+          },
+          {
+            "field": "nutrients.Protein",
+            "original": "Protein: 0g",
+            "converted": "Protein: 0g"
+          }
+        ],
+        "errors": [],
+        "warnings": [
+          {
+            "field": "nutrients.Total",
+            "message": "영양소 값 형식을 파싱할 수 없습니다: Sugars 27g",
+            "severity": "warning"
+          }
+        ],
+        "summary": {
+          "total_conversions": 7,
+          "error_count": 0,
+          "warning_count": 1
+        },
+        "timestamp": "2025-11-12T15:02:38.644915",
+        "original_data": {
+          "file_path": "html_input\\chilsung_cidar.html",
+          "file_name": "chilsung_cidar.html",
+          "product_name": "Chilsung Cidar",
+          "text": "# Product Label Information: Chilsung Cidar\n\n## Product Type\nCarbonated Soft Drink\n\n## Nutrition Facts\nServing size: Serving size 8.45 fl oz\nServings per container: About 1 servings per container\nCalories: 110\n\nNutrients:\n  - Total Fat: 0g (0% DV)\n  - Sodium: 6mg (0% DV)\n  - Total Carbohydrate: 28g (9% DV)\n  - Total: Sugars 27g\n  - Includes: 27g Added Sugars (27% DV)\n  - Protein: 0g\n\n## Ingredients\nPurified Water, High Fructose Corn Syrup, Sugar, Carbon Dioxide, Citric Acid, Natural Flavor (Lemon Lime Flavor)\n\n## Manufacturer\nLotte Chilsung Beverage Co., Ltd.\n\n## Storage Instructions\nStore in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.\n\n## Cautions and Warnings\n  - Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.\n  - Report any substandard or defective food: Call 1399 without area code.\n  - Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).\n  - Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase.\n\n## Best Before\nSee bottom of the can\n",
+          "text_length": 1227,
+          "structured_data": {
+            "nutrition_facts": {
+              "serving_size": "Serving size 8.45 fl oz",
+              "servings_per_container": "About 1 servings per container",
+              "calories": "110",
+              "nutrients": {
+                "Total Fat": {
+                  "amount": "0g",
+                  "daily_value": "0%"
+                },
+                "Sodium": {
+                  "amount": "6mg",
+                  "daily_value": "0%"
+                },
+                "Total Carbohydrate": {
+                  "amount": "28g",
+                  "daily_value": "9%"
+                },
+                "Total": {
+                  "amount": "Sugars 27g",
+                  "daily_value": null
+                },
+                "Includes": {
+                  "amount": "27g Added Sugars",
+                  "daily_value": "27%"
+                },
+                "Protein": {
+                  "amount": "0g",
+                  "daily_value": null
+                }
+              }
+            },
+            "ingredients": [
+              "Purified Water",
+              "High Fructose Corn Syrup",
+              "Sugar",
+              "Carbon Dioxide",
+              "Citric Acid",
+              "Natural Flavor (Lemon Lime Flavor)"
+            ],
+            "manufacturer": "Lotte Chilsung Beverage Co., Ltd.",
+            "storage": "Store in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.",
+            "cautions": [
+              "Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.",
+              "Report any substandard or defective food: Call 1399 without area code.",
+              "Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).",
+              "Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase."
+            ],
+            "product_type": "Carbonated Soft Drink",
+            "best_before": "See bottom of the can"
+          },
+          "metadata": {
+            "source_file": "html_input\\chilsung_cidar.html",
+            "product_type": "Carbonated Soft Drink",
+            "has_nutrition_facts": true,
+            "has_ingredients": true,
+            "ingredient_count": 6
+          }
+        }
+      }
+    }
+  },
+  "timestamp": "2025-11-12T15:02:38.761413"
+}

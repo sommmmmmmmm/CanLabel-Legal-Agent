@@ -16,8 +16,12 @@ import time
 from typing import Dict, List, Any, Optional
 from pathlib import Path
 
+# .env 파일 로드
+from dotenv import load_dotenv
+load_dotenv()  # ✅ .env 파일에서 환경변수 로드
+
 # 기존 사전 기반 체커
-from agents.spell_check_agent import SpellCheckAgent
+from agents.old.spell_check_agent import SpellCheckAgent
 
 # OpenAI (선택적)
 try:
@@ -338,7 +342,32 @@ class HybridSpellChecker:
             }
     
     def _create_prompt(self, text: str, field_type: str) -> str:
-        """LLM 프롬프트 생성"""
+        """
+        LLM 프롬프트 생성 (외부 파일에서 로드)
+        
+        Args:
+            text: 검증할 텍스트
+            field_type: "ingredient" or "nutrient"
+        
+        Returns:
+            포맷팅된 프롬프트
+        """
+        try:
+            # prompts 모듈에서 프롬프트 로드
+            from prompts import format_ingredient_prompt, format_nutrient_prompt
+            
+            if field_type == "ingredient":
+                return format_ingredient_prompt(text)
+            else:  # nutrient
+                return format_nutrient_prompt(text)
+        
+        except Exception as e:
+            # 프롬프트 파일 로드 실패 시 기본 프롬프트 사용
+            print(f"⚠️ Prompt template load failed: {e}. Using default prompt.")
+            return self._create_default_prompt(text, field_type)
+    
+    def _create_default_prompt(self, text: str, field_type: str) -> str:
+        """기본 프롬프트 (fallback)"""
         if field_type == "ingredient":
             return f"""
 Check if "{text}" is a valid FDA-approved food ingredient name for carbonated beverages.

@@ -1,0 +1,463 @@
+{
+  "product_name": "Chilsung Cidar",
+  "source_html": "chilsung_cidar.html",
+  "product_type": "Carbonated Soft Drink",
+  "total_errors": 17,
+  "errors": [
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Calories",
+        "severity": "critical",
+        "message": "Calories is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Calories 0g' to Nutrition Facts label",
+        "example": "Calories 0g"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)",
+        "guidance": "Calories is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Saturated Fat",
+        "severity": "warning",
+        "message": "Saturated Fat is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Saturated Fat 0g' to Nutrition Facts label",
+        "example": "Saturated Fat 0g (0%)"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)",
+        "guidance": "Saturated Fat is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Trans Fat",
+        "severity": "warning",
+        "message": "Trans Fat is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Trans Fat 0g' to Nutrition Facts label",
+        "example": "Trans Fat 0g"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)",
+        "guidance": "Trans Fat is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Cholesterol",
+        "severity": "warning",
+        "message": "Cholesterol is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Cholesterol 0g' to Nutrition Facts label",
+        "example": "Cholesterol 0mg (0%)"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)",
+        "guidance": "Cholesterol is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Dietary Fiber",
+        "severity": "warning",
+        "message": "Dietary Fiber is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Dietary Fiber 0g' to Nutrition Facts label",
+        "example": "Dietary Fiber 0g (0%)"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)",
+        "guidance": "Dietary Fiber is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Total Sugars",
+        "severity": "warning",
+        "message": "Total Sugars is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Total Sugars 0g' to Nutrition Facts label",
+        "example": "Total Sugars 0g"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)",
+        "guidance": "Total Sugars is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Vitamin D",
+        "severity": "warning",
+        "message": "Vitamin D is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Vitamin D 0mcg (0%)' to Nutrition Facts label",
+        "example": "Vitamin D 0mcg (0%)"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)",
+        "guidance": "Vitamin D is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Calcium",
+        "severity": "warning",
+        "message": "Calcium is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Calcium 0g' to Nutrition Facts label",
+        "example": "Calcium 0mg (0%)"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)",
+        "guidance": "Calcium is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Iron",
+        "severity": "warning",
+        "message": "Iron is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Iron 0g' to Nutrition Facts label",
+        "example": "Iron 0mg (0%)"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)",
+        "guidance": "Iron is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Potassium",
+        "severity": "warning",
+        "message": "Potassium is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Potassium 0g' to Nutrition Facts label",
+        "example": "Potassium 0mg (0%)"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)",
+        "guidance": "Potassium is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.ingredients-section",
+        "element_type": "ingredient"
+      },
+      "incorrect": {
+        "current_value": "Purified Water",
+        "issue": "Ingredient not found in FDA dictionary",
+        "severity": "info",
+        "message": "'Purified Water' may be a typo or non-standard term. Verify spelling."
+      },
+      "answer": {
+        "action": "verify",
+        "instruction": "Manually verify 'Purified Water' spelling against FDA approved ingredient list",
+        "note": "This term was not found in the FDA dictionary. It may be correct but uncommon, or it may be a typo."
+      },
+      "reference": {
+        "regulation": "21 CFR 101.4",
+        "guidance": "Ingredients must use FDA-approved common or usual names.",
+        "sources": [
+          {
+            "source": "FDA Ingredient Dictionary (extracted from official PDFs)",
+            "category": "dictionary"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.ingredients-section",
+        "element_type": "ingredient"
+      },
+      "incorrect": {
+        "current_value": "High Fructose Corn Syrup",
+        "issue": "Ingredient not found in FDA dictionary",
+        "severity": "info",
+        "message": "'High Fructose Corn Syrup' may be a typo or non-standard term. Verify spelling."
+      },
+      "answer": {
+        "action": "verify",
+        "instruction": "Manually verify 'High Fructose Corn Syrup' spelling against FDA approved ingredient list",
+        "note": "This term was not found in the FDA dictionary. It may be correct but uncommon, or it may be a typo."
+      },
+      "reference": {
+        "regulation": "21 CFR 101.4",
+        "guidance": "Ingredients must use FDA-approved common or usual names.",
+        "sources": [
+          {
+            "source": "FDA Ingredient Dictionary (extracted from official PDFs)",
+            "category": "dictionary"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.ingredients-section",
+        "element_type": "ingredient"
+      },
+      "incorrect": {
+        "current_value": "Sugar",
+        "issue": "Ingredient not found in FDA dictionary",
+        "severity": "info",
+        "message": "'Sugar' may be a typo or non-standard term. Verify spelling."
+      },
+      "answer": {
+        "action": "verify",
+        "instruction": "Manually verify 'Sugar' spelling against FDA approved ingredient list",
+        "note": "This term was not found in the FDA dictionary. It may be correct but uncommon, or it may be a typo."
+      },
+      "reference": {
+        "regulation": "21 CFR 101.4",
+        "guidance": "Ingredients must use FDA-approved common or usual names.",
+        "sources": [
+          {
+            "source": "FDA Ingredient Dictionary (extracted from official PDFs)",
+            "category": "dictionary"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.ingredients-section",
+        "element_type": "ingredient"
+      },
+      "incorrect": {
+        "current_value": "Carbon Dioxide",
+        "issue": "Ingredient not found in FDA dictionary",
+        "severity": "info",
+        "message": "'Carbon Dioxide' may be a typo or non-standard term. Verify spelling."
+      },
+      "answer": {
+        "action": "verify",
+        "instruction": "Manually verify 'Carbon Dioxide' spelling against FDA approved ingredient list",
+        "note": "This term was not found in the FDA dictionary. It may be correct but uncommon, or it may be a typo."
+      },
+      "reference": {
+        "regulation": "21 CFR 101.4",
+        "guidance": "Ingredients must use FDA-approved common or usual names.",
+        "sources": [
+          {
+            "source": "FDA Ingredient Dictionary (extracted from official PDFs)",
+            "category": "dictionary"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.ingredients-section",
+        "element_type": "ingredient"
+      },
+      "incorrect": {
+        "current_value": "Citric Acid",
+        "issue": "Ingredient not found in FDA dictionary",
+        "severity": "info",
+        "message": "'Citric Acid' may be a typo or non-standard term. Verify spelling."
+      },
+      "answer": {
+        "action": "verify",
+        "instruction": "Manually verify 'Citric Acid' spelling against FDA approved ingredient list",
+        "note": "This term was not found in the FDA dictionary. It may be correct but uncommon, or it may be a typo."
+      },
+      "reference": {
+        "regulation": "21 CFR 101.4",
+        "guidance": "Ingredients must use FDA-approved common or usual names.",
+        "sources": [
+          {
+            "source": "FDA Ingredient Dictionary (extracted from official PDFs)",
+            "category": "dictionary"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.ingredients-section",
+        "element_type": "ingredient"
+      },
+      "incorrect": {
+        "current_value": "Natural Flavor",
+        "issue": "Ingredient not found in FDA dictionary",
+        "severity": "info",
+        "message": "'Natural Flavor' may be a typo or non-standard term. Verify spelling."
+      },
+      "answer": {
+        "action": "verify",
+        "instruction": "Manually verify 'Natural Flavor' spelling against FDA approved ingredient list",
+        "note": "This term was not found in the FDA dictionary. It may be correct but uncommon, or it may be a typo."
+      },
+      "reference": {
+        "regulation": "21 CFR 101.4",
+        "guidance": "Ingredients must use FDA-approved common or usual names.",
+        "sources": [
+          {
+            "source": "FDA Ingredient Dictionary (extracted from official PDFs)",
+            "category": "dictionary"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.ingredients-section",
+        "element_type": "ingredient"
+      },
+      "incorrect": {
+        "current_value": "Lemon Lime Flavor",
+        "issue": "Ingredient not found in FDA dictionary",
+        "severity": "info",
+        "message": "'Lemon Lime Flavor' may be a typo or non-standard term. Verify spelling."
+      },
+      "answer": {
+        "action": "verify",
+        "instruction": "Manually verify 'Lemon Lime Flavor' spelling against FDA approved ingredient list",
+        "note": "This term was not found in the FDA dictionary. It may be correct but uncommon, or it may be a typo."
+      },
+      "reference": {
+        "regulation": "21 CFR 101.4",
+        "guidance": "Ingredients must use FDA-approved common or usual names.",
+        "sources": [
+          {
+            "source": "FDA Ingredient Dictionary (extracted from official PDFs)",
+            "category": "dictionary"
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "timestamp": "2025-11-12T16:12:18.242886",
+    "model": "gpt-4o-mini",
+    "iterations": 2,
+    "tool_calls": 9
+  }
+}

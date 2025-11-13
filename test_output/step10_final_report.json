@@ -1,0 +1,51 @@
+{
+  "product_name": "Chilsung Cidar",
+  "source_html": "unknown.html",
+  "product_type": "Carbonated Soft Drink",
+  "total_errors": 2,
+  "errors": [
+    {
+      "location": {
+        "selector": "ingredients[5]",
+        "element_type": "ingredient"
+      },
+      "info": {
+        "item": "Natural Flavor (Lemon Lime Flavor)",
+        "status": "Valid with legal basis",
+        "severity": "info",
+        "message": "FDA 규정 확인됨: 21 CFR 101.22"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.22",
+        "guidance": "Requirements for declaring flavoring ingredients",
+        "sources": [
+          {
+            "source": "Detailed content requires RAG lookup from PDF documents",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "incorrect": {
+        "issue": "Total Sugars is required",
+        "severity": "critical",
+        "message": "Total Sugars is required"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(6)(iii)",
+        "guidance": "Added sugars must be indented and formatted as 'Includes Xg Added Sugars' with %DV",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    }
+  ]
+}

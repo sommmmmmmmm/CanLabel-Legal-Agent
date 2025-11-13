@@ -1,0 +1,101 @@
+{
+  "timestamp": "2025-11-12T15:02:37.007321",
+  "product_name": "Chilsung Cidar",
+  "product_type": "Carbonated Soft Drink",
+  "validation_result": {
+    "success": true,
+    "warnings": [
+      {
+        "field": "ingredients[0]",
+        "type": "unknown_term",
+        "severity": "medium",
+        "original": "Purified Water",
+        "message": "'Purified Water' not found in dictionary (LLM disabled)"
+      },
+      {
+        "field": "ingredients[3]",
+        "type": "unknown_term",
+        "severity": "medium",
+        "original": "Carbon Dioxide",
+        "message": "'Carbon Dioxide' not found in dictionary (LLM disabled)"
+      },
+      {
+        "field": "ingredients[5]",
+        "type": "unknown_term",
+        "severity": "medium",
+        "original": "Natural Flavor (Lemon Lime Flavor)",
+        "message": "'Natural Flavor (Lemon Lime Flavor)' not found in dictionary (LLM disabled)"
+      }
+    ],
+    "total_warnings": 3,
+    "stats": {
+      "total_checks": 3,
+      "dictionary_hits": 3,
+      "llm_calls": 0,
+      "cache_hits": 0,
+      "total_cost_usd": 0.0,
+      "avg_time_ms": 0,
+      "cache_rate": 0.0
+    },
+    "duration_ms": 0
+  },
+  "original_ingredients": [
+    "Purified Water",
+    "High Fructose Corn Syrup",
+    "Sugar",
+    "Carbon Dioxide",
+    "Citric Acid",
+    "Natural Flavor (Lemon Lime Flavor)"
+  ],
+  "structured_data": {
+    "nutrition_facts": {
+      "serving_size": "Serving size 8.45 fl oz",
+      "servings_per_container": "About 1 servings per container",
+      "calories": "110",
+      "nutrients": {
+        "Total Fat": {
+          "amount": "0g",
+          "daily_value": "0%"
+        },
+        "Sodium": {
+          "amount": "6mg",
+          "daily_value": "0%"
+        },
+        "Total Carbohydrate": {
+          "amount": "28g",
+          "daily_value": "9%"
+        },
+        "Total": {
+          "amount": "Sugars 27g",
+          "daily_value": null
+        },
+        "Includes": {
+          "amount": "27g Added Sugars",
+          "daily_value": "27%"
+        },
+        "Protein": {
+          "amount": "0g",
+          "daily_value": null
+        }
+      }
+    },
+    "ingredients": [
+      "Purified Water",
+      "High Fructose Corn Syrup",
+      "Sugar",
+      "Carbon Dioxide",
+      "Citric Acid",
+      "Natural Flavor (Lemon Lime Flavor)"
+    ],
+    "manufacturer": "Lotte Chilsung Beverage Co., Ltd.",
+    "storage": "Store in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.",
+    "cautions": [
+      "Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.",
+      "Report any substandard or defective food: Call 1399 without area code.",
+      "Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).",
+      "Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase."
+    ],
+    "product_type": "Carbonated Soft Drink",
+    "best_before": "See bottom of the can"
+  }
+}

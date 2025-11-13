@@ -140,8 +140,9 @@ class HTMLParser:
             # Serving size
             serving_divs = nutrition_section.find_all('div', class_='serving-size')
             if len(serving_divs) >= 2:
-                nutrition_facts['serving_size'] = serving_divs[1].get_text(strip=True)
-                nutrition_facts['servings_per_container'] = serving_divs[0].get_text(strip=True)
+                # 공백 유지: " " 구분자로 join
+                nutrition_facts['serving_size'] = " ".join(serving_divs[1].get_text().split())
+                nutrition_facts['servings_per_container'] = " ".join(serving_divs[0].get_text().split())
             
             # Calories
             calories_div = nutrition_section.find('div', class_='calories')
@@ -151,14 +152,48 @@ class HTMLParser:
                 if calories_match:
                     nutrition_facts['calories'] = calories_match.group(1)
             
-            # Nutrients
+            # Nutrients - 제대로 파싱
             nutrients = {}
             nutrient_divs = nutrition_section.find_all('div', class_='nutrient')
             for div in nutrient_divs:
-                text = div.get_text(strip=True)
-                # Parse nutrient name and value
-                if text:
-                    nutrients[len(nutrients)] = text
+                spans = div.find_all('span')
+                if len(spans) >= 2:
+                    # 첫 번째 span: 영양소 이름 + 값 (예: "Total Fat 0g")
+                    left_span_text = spans[0].get_text(separator=' ', strip=True)
+                    # 두 번째 span: %DV (예: "0%")
+                    right_span_text = spans[1].get_text(strip=True)
+                    
+                    # 영양소 이름 추출 (strong 태그 안의 텍스트)
+                    strong_tag = spans[0].find('strong')
+                    if strong_tag:
+                        nutrient_name = strong_tag.get_text(strip=True)
+                        # 값 추출 (strong 제거 후 남은 텍스트)
+                        full_text = spans[0].get_text(separator=' ', strip=True)
+                        nutrient_value = full_text.replace(nutrient_name, '', 1).strip()
+                    else:
+                        # strong 없으면 전체 텍스트 사용
+                        parts = left_span_text.split(None, 1)  # 첫 공백 기준 분리
+                        nutrient_name = parts[0] if parts else left_span_text
+                        nutrient_value = parts[1] if len(parts) > 1 else ""
+                    
+                    # 저장: 영양소 이름을 키로 사용
+                    if nutrient_name:
+                        nutrients[nutrient_name] = {
+                            "amount": nutrient_value,
+                            "daily_value": right_span_text if right_span_text else None
+                        }
+                elif len(spans) == 1:
+                    # span이 하나만 있는 경우 (예: Total Sugars)
+                    full_text = spans[0].get_text(separator=' ', strip=True)
+                    # 이름과 값 분리 시도
+                    match = re.match(r'([A-Za-z\s]+?)\s+(\d+.*)', full_text)
+                    if match:
+                        nutrient_name = match.group(1).strip()
+                        nutrient_value = match.group(2).strip()
+                        nutrients[nutrient_name] = {
+                            "amount": nutrient_value,
+                            "daily_value": None
+                        }
             
             nutrition_facts['nutrients'] = nutrients
         
@@ -199,6 +234,7 @@ class HTMLParser:
         # 6. Product Info 추출
         product_info_section = soup.find('div', class_='section-title', string='PRODUCT INFO:')
         if product_info_section:
+            # Type 추출
             product_type_div = product_info_section.find_next('div')
             if product_type_div:
                 type_text = product_type_div.get_text(strip=True)
@@ -206,10 +242,16 @@ class HTMLParser:
                 if type_match:
                     data['product_type'] = type_match.group(1)
             
-            # Best before
-            best_before_div = product_info_section.find_next('div', string=re.compile(r'Best Before'))
-            if best_before_div:
-                data['best_before'] = best_before_div.get_text(strip=True)
+            # Best Before 추출 (Product Info 섹션 내 모든 div 검색)
+            section_parent = product_info_section.parent
+            if section_parent:
+                for div in section_parent.find_all('div'):
+                    text = div.get_text(strip=True)
+                    if 'Best Before' in text:
+                        best_before_match = re.search(r'Best Before:\s*(.+)', text)
+                        if best_before_match:
+                            data['best_before'] = best_before_match.group(1)
+                        break
         
         return data
     
@@ -244,8 +286,17 @@ class HTMLParser:
             
             if nf.get('nutrients'):
                 lines.append("\nNutrients:")
-                for nutrient_text in nf['nutrients'].values():
-                    lines.append(f"  - {nutrient_text}")
+                for nutrient_name, nutrient_data in nf['nutrients'].items():
+                    if isinstance(nutrient_data, dict):
+                        amount = nutrient_data.get('amount', '')
+                        dv = nutrient_data.get('daily_value', '')
+                        if dv:
+                            lines.append(f"  - {nutrient_name}: {amount} ({dv} DV)")
+                        else:
+                            lines.append(f"  - {nutrient_name}: {amount}")
+                    else:
+                        # 하위 호환성 (이전 형식)
+                        lines.append(f"  - {nutrient_data}")
             lines.append("")
         
         # Ingredients

@@ -1,0 +1,144 @@
+{
+  "product_name": "Chilsung Cidar",
+  "source_html": "chilsung_cidar.html",
+  "product_type": "Carbonated Soft Drink",
+  "total_errors": 4,
+  "errors": [
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Saturated Fat",
+        "severity": "critical",
+        "message": "Saturated Fat is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Saturated Fat 0g (0%)' to Nutrition Facts label",
+        "example": "Saturated Fat 0g (0%)",
+        "instruction": "Insert this line under 'Total Fat' and indent it",
+        "position": "Under Total Fat, indented"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)",
+        "guidance": "Saturated Fat is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels. It must be indented under Total Fat.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Trans Fat",
+        "severity": "critical",
+        "message": "Trans Fat is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Trans Fat 0g' to Nutrition Facts label",
+        "example": "Trans Fat 0g",
+        "instruction": "Insert this line under 'Saturated Fat' and indent it",
+        "position": "Under Saturated Fat, indented",
+        "note": "Trans Fat does not require %DV"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(2)(ii)",
+        "guidance": "Trans Fat must be declared immediately after Saturated Fat. No %DV is required for Trans Fat.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Vitamin D",
+        "severity": "warning",
+        "message": "Vitamin D is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Vitamin D 0mcg (0%)' to Nutrition Facts label",
+        "example": "Vitamin D 0mcg (0%)",
+        "instruction": "Add this line at the bottom of the nutrient list, after Protein",
+        "position": "After Protein, at the bottom section"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(8)(ii)(A)",
+        "guidance": "Vitamin D is one of the four mandatory micronutrients (Vitamin D, Calcium, Iron, Potassium) that must be declared on FDA labels.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          },
+          {
+            "source": "What's on the Nutrition Facts Label.pdf",
+            "category": "guidance"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts .nutrient-added-sugars",
+        "element_type": "nutrient"
+      },
+      "incorrect": {
+        "current_value": "27g Added Sugars",
+        "issue": "Incorrect Added Sugars format",
+        "severity": "warning",
+        "message": "Added Sugars must follow FDA required format"
+      },
+      "answer": {
+        "action": "reformat",
+        "current": "27g Added Sugars",
+        "suggested": "Includes 27g Added Sugars (27%)",
+        "instruction": "Change the format and add %DV in parentheses. Must be indented under Total Sugars.",
+        "example": "Total Sugars 27g\n  Includes 27g Added Sugars (27%)",
+        "steps": [
+          "1. Add 'Includes' before the amount",
+          "2. Calculate %DV: (27g / 100g) × 100 = 27%",
+          "3. Add '(27%)' at the end",
+          "4. Ensure it's indented under Total Sugars"
+        ]
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(6)(iii)",
+        "guidance": "Added sugars must be indented and formatted as 'Includes Xg Added Sugars' with %DV in parentheses. The Daily Value for Added Sugars is 100 grams per day.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          },
+          {
+            "source": "Added Sugars on the Nutrition Facts Label.pdf",
+            "category": "guidance"
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "timestamp": "2025-11-12T16:30:00.000000",
+    "model": "gpt-4o-mini",
+    "iterations": 5,
+    "tool_calls": 8,
+    "validation_method": "autonomous_agent_with_tool_annotation"
+  }
+}
+

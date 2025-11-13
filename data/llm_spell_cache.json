@@ -1,0 +1,38 @@
+{
+  "ingredient:purified water": {
+    "is_valid": true,
+    "suggestion": null,
+    "confidence": 0.95,
+    "tokens": {
+      "input": 861,
+      "output": 1,
+      "total": 862
+    },
+    "cost": 0.00012974999999999998,
+    "time_ms": 3053
+  },
+  "ingredient:carbon dioxide": {
+    "is_valid": true,
+    "suggestion": null,
+    "confidence": 0.95,
+    "tokens": {
+      "input": 861,
+      "output": 1,
+      "total": 862
+    },
+    "cost": 0.00012974999999999998,
+    "time_ms": 776
+  },
+  "ingredient:natural flavor (lemon lime flavor)": {
+    "is_valid": true,
+    "suggestion": null,
+    "confidence": 0.95,
+    "tokens": {
+      "input": 869,
+      "output": 1,
+      "total": 870
+    },
+    "cost": 0.00013094999999999998,
+    "time_ms": 988
+  }
+}
