@@ -91,6 +91,9 @@ class RequiredNutrientsChecker:
         # 필수 영양소 체크
         missing_required = []
         for nutrient in self.REQUIRED_NUTRIENTS["mandatory"]:
+            # Calories는 이미 위에서 별도 체크했으므로 스킵
+            if nutrient == "Calories":
+                continue
             if nutrient not in nutrients:
                 missing_required.append(nutrient)
                 self.errors.append({
@@ -125,7 +128,7 @@ class RequiredNutrientsChecker:
                     self.warnings.append({
                         "field": f"nutrients.{child}",
                         "type": "indentation_rule",
-                        "severity": "medium",
+                        "severity": "warning",
                         "message": f"{child} exists but parent {parent} is missing",
                         "child": child,
                         "parent": parent
@@ -144,7 +147,7 @@ class RequiredNutrientsChecker:
                     self.warnings.append({
                         "field": f"nutrients.{nutrient}",
                         "type": "unusual_value",
-                        "severity": "low",
+                        "severity": "info",
                         "message": f"{nutrient} has non-zero value in beverage (unusual)",
                         "value": value
                     })

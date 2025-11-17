@@ -1,0 +1,114 @@
+{
+  "product_info": {
+    "product_type": "Carbonated Soft Drink",
+    "brand": null,
+    "best_before": "See bottom of can"
+  },
+  "nutrition_facts": {
+    "serving_size": {
+      "amount": "7.1 fl oz",
+      "servings_per_container": "About 1"
+    },
+    "calories": "0",
+    "total_fat": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "saturated_fat": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "trans_fat": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "cholesterol": {
+      "amount": "0mg",
+      "daily_value": "0%"
+    },
+    "sodium": {
+      "amount": "36mg",
+      "daily_value": "2%"
+    },
+    "total_carbohydrate": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "dietary_fiber": null,
+    "total_sugars": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "added_sugars": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "protein": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "vitamin_d": null,
+    "calcium": null,
+    "iron": null,
+    "potassium": null
+  },
+  "ingredients": {
+    "list": [
+      "Purified Water",
+      "Carbon Dioxide",
+      "Caramel Color V",
+      "Propylene Glycol",
+      "Citric Acid",
+      "Sodium Citrate",
+      "Phosphoric Acid",
+      "Aspartame (Sweetener, Contains Phenylalanine)",
+      "Acesulfame Potassium (Sweetener)",
+      "Caffeine (Flavor Enhancer)",
+      "Sucralose (Sweetener)",
+      "Artificial Flavors (Lime Flavor, Cola Flavor)",
+      "Coconut Oil"
+    ],
+    "allergen_info": "Contains: Manufactured in a facility that processes milk, buckwheat, peanuts, soybeans, wheat, peaches, tomatoes, sulfites, walnuts, and pine nuts."
+  },
+  "manufacturer": {
+    "name": "Lotte Chilsung Beverage Co., Ltd.",
+    "facilities": [
+      {
+        "facility_code": "F1",
+        "address": "257 Yangbeol-ro, Gwangju-si, Gyeonggi-do",
+        "item_report_number": "19780368002606"
+      },
+      {
+        "facility_code": "F2",
+        "address": "28 Bukjeonggongdan 1-gil, Yangsan-si, Gyeongsangnam-do",
+        "item_report_number": "19780614 001449"
+      },
+      {
+        "facility_code": "F3",
+        "address": "111 Yangil-ro, Buk-gu, Gwangju",
+        "item_report_number": "1984022101079"
+      },
+      {
+        "facility_code": "F4",
+        "address": "57 Munpyeongseo-ro, Daedeok-gu, Daejeon",
+        "item_report_number": "19930242053418"
+      },
+      {
+        "facility_code": "F5",
+        "address": "17 Je 2 Gongdan 1-gil, Miyang-myeon, Anseong-si, Gyeonggi-do",
+        "item_report_number": "20000360372304"
+      }
+    ]
+  },
+  "warnings": {
+    "storage": "Store in a cool place away from direct sunlight. Refrigerate after opening and consume quickly.",
+    "cautions": [
+      "Manufactured in a facility that processes products containing milk, buckwheat, peanuts, soybeans, wheat, peaches, tomatoes, sulfites, walnuts, and pine nuts.",
+      "Report any substandard or defective food products to 1399.",
+      "Exchange or compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission notice).",
+      "Do not consume if the container is deformed, swollen, damaged, or if the contents are spoiled.",
+      "Do not store in high-temperature areas such as inside a car exposed to direct sunlight, or heat the product as it may cause damage.",
+      "Storing at sub-zero temperatures may cause product damage."
+    ]
+  }
+}

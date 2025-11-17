@@ -64,7 +64,7 @@ class AddedSugarsBreakdown:
             self.warnings.append({
                 "field": "nutrients.Added Sugars",
                 "type": "missing_breakdown",
-                "severity": "medium",
+                "severity": "warning",
                 "message": "Added Sugars not specified, assuming all sugars are added"
             })
         
@@ -73,7 +73,7 @@ class AddedSugarsBreakdown:
             self.errors.append({
                 "field": "nutrients.Added Sugars",
                 "type": "invalid_value",
-                "severity": "high",
+                "severity": "critical",
                 "message": f"Added Sugars ({added_sugars_amount}g) cannot exceed Total Sugars ({total_sugars_amount}g)",
                 "added": added_sugars_amount,
                 "total": total_sugars_amount
@@ -82,6 +82,25 @@ class AddedSugarsBreakdown:
         
         # %DV 계산
         added_sugars_dv = round((added_sugars_amount / self.ADDED_SUGARS_DV) * 100)
+        
+        # %DV 검증 (현재 라벨에 이미 %DV가 표시된 경우)
+        if added_sugars and isinstance(added_sugars, dict):
+            current_dv_str = added_sugars.get("daily_value", "")
+            if current_dv_str:
+                # 현재 %DV 추출 (예: "27%" -> 27)
+                import re
+                dv_match = re.search(r'(\d+)%', str(current_dv_str))
+                if dv_match:
+                    current_dv = int(dv_match.group(1))
+                    if current_dv != added_sugars_dv:
+                        self.errors.append({
+                            "field": "nutrients.Added Sugars",
+                            "type": "incorrect_dv",
+                            "severity": "warning",
+                            "message": f"Added Sugars %DV is incorrect: {current_dv}% (should be {added_sugars_dv}%)",
+                            "current": f"{current_dv}%",
+                            "correct": f"{added_sugars_dv}%"
+                        })
         
         # 형식화된 표시 생성
         formatted_display = self._format_sugars_display(

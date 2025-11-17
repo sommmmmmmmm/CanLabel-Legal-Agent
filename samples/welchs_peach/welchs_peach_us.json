@@ -1,0 +1,85 @@
+{
+  "product_info": {
+    "product_type": "Carbonated Soft Drink",
+    "brand": null,
+    "best_before": "See bottom of can (YYYY/MM/DD)"
+  },
+  "nutrition_facts": {
+    "serving_size": {
+      "amount": "12 fl oz",
+      "servings_per_container": "About 1"
+    },
+    "calories": "192",
+    "total_fat": {
+      "amount": "0 g",
+      "daily_value": "0%"
+    },
+    "saturated_fat": {
+      "amount": "0 g",
+      "daily_value": "0%"
+    },
+    "trans_fat": {
+      "amount": "0 g",
+      "daily_value": "0%"
+    },
+    "cholesterol": {
+      "amount": "0 mg",
+      "daily_value": "0%"
+    },
+    "sodium": {
+      "amount": "0 mg",
+      "daily_value": "0%"
+    },
+    "total_carbohydrate": {
+      "amount": "48 g",
+      "daily_value": "15%"
+    },
+    "dietary_fiber": null,
+    "total_sugars": {
+      "amount": "45 g",
+      "daily_value": "45%"
+    },
+    "added_sugars": null,
+    "protein": {
+      "amount": "0 g",
+      "daily_value": "0%"
+    },
+    "vitamin_d": null,
+    "calcium": null,
+    "iron": null,
+    "potassium": null
+  },
+  "ingredients": {
+    "list": [
+      "Purified Water",
+      "High Fructose Corn Syrup",
+      "Carbon Dioxide",
+      "Flavoring",
+      "Citric Acid",
+      "Sodium Citrate",
+      "Coloring",
+      "Concentrated Fruit Juice",
+      "Potassium Citrate"
+    ],
+    "allergen_info": null
+  },
+  "manufacturer": {
+    "name": "Nongshim Co., Ltd.",
+    "facilities": [
+      {
+        "facility_code": "F1",
+        "address": "935-14 Dongbu-ro, Uiheung-myeon, Gunwi-gun, Daegu, South Korea",
+        "item_report_number": "19920562023214(F1)"
+      }
+    ]
+  },
+  "warnings": {
+    "storage": "Store in a cool, dry place. Consume quickly after opening.",
+    "cautions": [
+      "Report any substandard or defective food to 1399.",
+      "Do not consume if the container is deformed, expanded, damaged, or if the contents are altered.",
+      "For returns or exchanges: Nongshim Co., Ltd. (Customer Service: 8080-904057170108 or exchange at the place of purchase).",
+      "Welch's is a registered trademark of Welch's."
+    ]
+  }
+}

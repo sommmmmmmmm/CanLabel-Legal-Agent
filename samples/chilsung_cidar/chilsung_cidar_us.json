@@ -1,0 +1,96 @@
+{
+  "product_info": {
+    "product_type": "Carbonated Soft Drink",
+    "brand": null,
+    "best_before": "See bottom of the can"
+  },
+  "nutrition_facts": {
+    "serving_size": {
+      "amount": "8.45 fl oz",
+      "servings_per_container": "About 1"
+    },
+    "calories": "110",
+    "total_fat": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "saturated_fat": null,
+    "trans_fat": null,
+    "cholesterol": null,
+    "sodium": {
+      "amount": "6mg",
+      "daily_value": "0%"
+    },
+    "total_carbohydrate": {
+      "amount": "28g",
+      "daily_value": "9%"
+    },
+    "dietary_fiber": null,
+    "total_sugars": {
+      "amount": "27g",
+      "daily_value": "27%"
+    },
+    "added_sugars": {
+      "amount": "27g",
+      "daily_value": "27%"
+    },
+    "protein": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "vitamin_d": null,
+    "calcium": null,
+    "iron": null,
+    "potassium": null
+  },
+  "ingredients": {
+    "list": [
+      "Purified Water",
+      "High Fructose Corn Syrup",
+      "Sugar",
+      "Carbon Dioxide",
+      "Citric Acid",
+      "Natural Flavor (Lemon Lime Flavor)"
+    ],
+    "allergen_info": null
+  },
+  "manufacturer": {
+    "name": "Lotte Chilsung Beverage Co., Ltd.",
+    "facilities": [
+      {
+        "facility_code": "F1",
+        "address": "257 Yangbeol-ro, Gwangju-si, Gyeonggi-do",
+        "item_report_number": "197803680021"
+      },
+      {
+        "facility_code": "F2",
+        "address": "28 Bukjeonggongdan 1-gil, Yangsan-si, Gyeongsangnam-do",
+        "item_report_number": "1978061400113"
+      },
+      {
+        "facility_code": "F3",
+        "address": "111 Yangil-ro, Buk-gu, Gwangju",
+        "item_report_number": "1984022101049"
+      },
+      {
+        "facility_code": "F4",
+        "address": "57 Munpyeongseo-ro, Daedeok-gu, Daejeon",
+        "item_report_number": "1993024205347"
+      },
+      {
+        "facility_code": "F5",
+        "address": "17 Je 2 Gongdan 1-gil, Miyang-myeon, Anseong-si, Gyeonggi-do",
+        "item_report_number": "2000036037251"
+      }
+    ]
+  },
+  "warnings": {
+    "storage": "Store in a cool place away from direct sunlight and do not freeze. Refrigerate after opening and consume quickly.",
+    "cautions": [
+      "Be careful when opening as contents may overflow. Do not consume if the container is damaged or contents are altered.",
+      "Report any substandard or defective food: Call 1399 without area code.",
+      "Consumers can exchange or receive compensation according to the Consumer Dispute Resolution Standards (Fair Trade Commission Notice).",
+      "Exchange: Lotte Chilsung Beverage Co., Ltd. Customer Satisfaction Team (Toll-free 080-730-1472) and place of purchase."
+    ]
+  }
+}

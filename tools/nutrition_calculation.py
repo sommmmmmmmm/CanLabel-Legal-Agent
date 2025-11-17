@@ -105,7 +105,7 @@ class NutritionCalculationValidator:
                 self.errors.append({
                     "field": "calories",
                     "type": "calculation_error",
-                    "severity": "high",
+                    "severity": "critical",
                     "message": f"Calories mismatch: stated {calories}, calculated {calculated_calories:.0f}",
                     "stated": calories,
                     "calculated": round(calculated_calories),
@@ -202,7 +202,7 @@ class NutritionCalculationValidator:
                     self.warnings.append({
                         "field": nutrient,
                         "type": "zero_display_rule",
-                        "severity": "low",
+                        "severity": "info",
                         "message": f"{nutrient} is {amount} (< {threshold}), should display as 0",
                         "current": value,
                         "suggested": "0g" if "g" in str(value) else "0mg"

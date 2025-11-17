@@ -1,0 +1,105 @@
+{
+  "product_info": {
+    "product_type": "Carbonated Soft Drink",
+    "brand": null,
+    "best_before": "See bottom of can"
+  },
+  "nutrition_facts": {
+    "serving_size": {
+      "amount": "8.45 fl oz",
+      "servings_per_container": "About 1"
+    },
+    "calories": "110",
+    "total_fat": {
+      "amount": "0 g",
+      "daily_value": "0%"
+    },
+    "saturated_fat": {
+      "amount": "0 g",
+      "daily_value": "0%"
+    },
+    "trans_fat": {
+      "amount": "0 g",
+      "daily_value": "0%"
+    },
+    "cholesterol": {
+      "amount": "0 mg",
+      "daily_value": "0%"
+    },
+    "sodium": {
+      "amount": "7 mg",
+      "daily_value": "0%"
+    },
+    "total_carbohydrate": {
+      "amount": "28 g",
+      "daily_value": "9%"
+    },
+    "dietary_fiber": null,
+    "total_sugars": {
+      "amount": "28 g",
+      "daily_value": "28%"
+    },
+    "added_sugars": {
+      "amount": "28 g",
+      "daily_value": "28%"
+    },
+    "protein": {
+      "amount": "0 g",
+      "daily_value": "0%"
+    },
+    "vitamin_d": null,
+    "calcium": null,
+    "iron": null,
+    "potassium": null
+  },
+  "ingredients": {
+    "list": [
+      "Purified Water",
+      "High Fructose Corn Syrup",
+      "Sugar",
+      "Carbon Dioxide",
+      "Blend A (Caramel Color IV, Purified Water, Artificial Flavor (Cola Flavor))",
+      "Blend B (Phosphoric Acid, Purified Water, Caffeine (Flavor Enhancer))"
+    ],
+    "allergen_info": "Contains: Milk, Buckwheat, Peanuts, Soybeans, Wheat, Peaches, Tomatoes, Sulfites, Walnuts, Pine Nuts"
+  },
+  "manufacturer": {
+    "name": "Lotte Chilsung Beverage Co., Ltd.",
+    "facilities": [
+      {
+        "facility_code": "F1",
+        "address": "257 Yangbeol-ro, Gwangju-si, Gyeonggi-do",
+        "item_report_number": "E1:19780368002279"
+      },
+      {
+        "facility_code": "F2",
+        "address": "28 Bukjeonggongdan 1-gil, Yangsan-si, Gyeongsangnam-do",
+        "item_report_number": "F2:1978061400114"
+      },
+      {
+        "facility_code": "F3",
+        "address": "111 Yangil-ro, Buk-gu, Gwangju Metropolitan City",
+        "item_report_number": "F3:198402210102"
+      },
+      {
+        "facility_code": "F4",
+        "address": "57 Munpyeongseo-ro, Daedeok-gu, Daejeon Metropolitan City",
+        "item_report_number": "F4:1993024205323"
+      },
+      {
+        "facility_code": "F5",
+        "address": "17 Je 2 Gongdan 1-gil, Miyang-myeon, Anseong-si, Gyeonggi-do",
+        "item_report_number": "F5:2000036037252"
+      }
+    ]
+  },
+  "warnings": {
+    "storage": "Store in a cool place away from direct sunlight, do not freeze. Refrigerate after opening and consume quickly.",
+    "cautions": [
+      "Manufactured in a facility that processes products containing milk, buckwheat, peanuts, soybeans, wheat, peaches, tomatoes, sulfites, walnuts, and pine nuts.",
+      "Report any substandard or defective food products to 1399.",
+      "Do not consume if the product is spoiled.",
+      "Do not store or heat in high-temperature areas such as inside a car exposed to direct sunlight due to risk of product damage."
+    ]
+  }
+}

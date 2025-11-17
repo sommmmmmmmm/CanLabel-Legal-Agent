@@ -1,0 +1,105 @@
+{
+  "product_info": {
+    "product_type": "Carbonated Soft Drink",
+    "brand": null,
+    "best_before": "See bottom of the can"
+  },
+  "nutrition_facts": {
+    "serving_size": {
+      "amount": "6.4 fl oz",
+      "servings_per_container": "About 1"
+    },
+    "calories": "84",
+    "total_fat": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "saturated_fat": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "trans_fat": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "cholesterol": {
+      "amount": "0mg",
+      "daily_value": "0%"
+    },
+    "sodium": {
+      "amount": "6mg",
+      "daily_value": "0%"
+    },
+    "total_carbohydrate": {
+      "amount": "21g",
+      "daily_value": "6%"
+    },
+    "dietary_fiber": null,
+    "total_sugars": {
+      "amount": "21g",
+      "daily_value": "21%"
+    },
+    "added_sugars": {
+      "amount": "21g",
+      "daily_value": "21%"
+    },
+    "protein": {
+      "amount": "0g",
+      "daily_value": "0%"
+    },
+    "vitamin_d": null,
+    "calcium": null,
+    "iron": null,
+    "potassium": null
+  },
+  "ingredients": {
+    "list": [
+      "Purified Water",
+      "Sugar Syrup",
+      "Carbon Dioxide",
+      "Citric Acid",
+      "Gum Arabic",
+      "Artificial Flavor Orange Flavor",
+      "Sucrose",
+      "Sucrose Acetate Isobutyrate",
+      "Propylene Glycol",
+      "Sunset Yellow FCF",
+      "Vitamin C",
+      "Sucralose"
+    ],
+    "allergen_info": "Contains: Soy, Peach, Tomato"
+  },
+  "manufacturer": {
+    "name": "Coca-Cola Beverage Co., Ltd.",
+    "facilities": [
+      {
+        "facility_code": "P1",
+        "address": "269 Chungnyeol-ro, Yusan-dong, Yangsan-si, Gyeongnam",
+        "item_report_number": "199706140833"
+      },
+      {
+        "facility_code": "P3",
+        "address": "Yeoju-si, Gyeonggi-do",
+        "item_report_number": "198003750027"
+      },
+      {
+        "facility_code": "P5",
+        "address": "250 Cheongdang Industrial-gil, Dongnam-gu, Cheonan-si, Chungnam",
+        "item_report_number": "19980449002437"
+      },
+      {
+        "facility_code": "P7",
+        "address": "52 Jeoldwi-gil, Pungsin-eup, Andong-si, Gyeongbuk",
+        "item_report_number": "20100543066411"
+      }
+    ]
+  },
+  "warnings": {
+    "storage": "Do not store in a sealed space inside a car as the product may be damaged.",
+    "cautions": [
+      "Do not consume if the product is damaged or if the contents are suspected to be altered.",
+      "Product exchange: Customer Service 1080-024-5999",
+      "Report defective products to 1399 without area code."
+    ]
+  }
+}

@@ -171,10 +171,23 @@ class HTMLParser:
                         full_text = spans[0].get_text(separator=' ', strip=True)
                         nutrient_value = full_text.replace(nutrient_name, '', 1).strip()
                     else:
-                        # strong 없으면 전체 텍스트 사용
-                        parts = left_span_text.split(None, 1)  # 첫 공백 기준 분리
-                        nutrient_name = parts[0] if parts else left_span_text
-                        nutrient_value = parts[1] if len(parts) > 1 else ""
+                        # Added Sugars 특별 처리 (예: "Includes 27g Added Sugars")
+                        if left_span_text.startswith("Includes") and "Added Sugars" in left_span_text:
+                            nutrient_name = "Added Sugars"
+                            # "Includes 27g Added Sugars" -> "27g"
+                            amount_match = re.search(r'(\d+g?)', left_span_text)
+                            nutrient_value = amount_match.group(1) if amount_match else ""
+                        else:
+                            # 일반 영양소: 숫자 전까지를 이름으로 추출
+                            # 예: "Total Sugars 27g" -> name="Total Sugars", value="27g"
+                            match = re.match(r'^([A-Za-z\s]+?)\s+(\d+.*)', left_span_text)
+                            if match:
+                                nutrient_name = match.group(1).strip()
+                                nutrient_value = match.group(2).strip()
+                            else:
+                                # 매칭 실패시 전체 텍스트를 이름으로 사용
+                                nutrient_name = left_span_text
+                                nutrient_value = ""
                     
                     # 저장: 영양소 이름을 키로 사용
                     if nutrient_name:

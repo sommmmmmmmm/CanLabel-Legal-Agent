@@ -30,6 +30,10 @@ from tools.required_nutrients_checker import RequiredNutrientsChecker
 from tools.nutrition_calculation import NutritionCalculationValidator
 from tools.added_sugars_breakdown import AddedSugarsBreakdown
 from tools.dictionary_loader import DictionaryLoader
+from tools.style_validator import StyleValidator
+
+# Error adapters
+from agents.error_adapters import AdapterFactory
 
 
 class AutonomousValidatorAgent:
@@ -140,6 +144,24 @@ Must be indented under Total Sugars.""",
         {
             "type": "function",
             "function": {
+                "name": "check_label_formatting",
+                "description": """Verify nutrition label formatting (font sizes, indentation, dividers) per 21 CFR 101.9(d).
+Checks: Nutrition Facts title font (≥13pt), Calories font (≥8pt), nutrient font (≥8pt), Added Sugars indentation, divider thickness (≥6pt).""",
+                "parameters": {
+                    "type": "object",
+                    "properties": {
+                        "check_all": {
+                            "type": "boolean",
+                            "description": "Check all formatting aspects"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        {
+            "type": "function",
+            "function": {
                 "name": "rag_lookup",
                 "description": """Search FDA legal documents using RAG (Retrieval Augmented Generation).
 Use ChromaDB vector database to find relevant CFR regulations and guidance documents.
@@ -185,6 +207,7 @@ Use this when you need legal basis for a validation decision or to verify specif
         self.nutrient_checker = RequiredNutrientsChecker()
         self.calc_validator = NutritionCalculationValidator()
         self.sugar_breakdown = AddedSugarsBreakdown()
+        self.style_validator = StyleValidator()
         
         # RAG agent 초기화 (선택적)
         self.rag_agent = None
@@ -232,7 +255,8 @@ Use this when you need legal basis for a validation decision or to verify specif
     def validate_label(
         self, 
         label_data: Dict[str, Any],
-        html_file: str = "unknown.html"
+        html_file: str = "unknown.html",
+        html_content: str = None
     ) -> Dict[str, Any]:
         """
         Label 검증 (자율적으로 tool 선택)
@@ -240,11 +264,16 @@ Use this when you need legal basis for a validation decision or to verify specif
         Args:
             label_data: 파싱된 label 데이터
             html_file: 원본 HTML 파일명
+            html_content: 원본 HTML 내용 (CSS 검증용)
         
         Returns:
             output_errors_sample 형식 (answer 포함)
         """
         print("🤖 Autonomous Validation Agent 시작...\n")
+        
+        # Store label_data and html_content for tools to access
+        self.current_label_data = label_data
+        self.current_html_content = html_content
         
         # Initial system prompt
         system_prompt = self._create_system_prompt()
@@ -311,37 +340,52 @@ Use this when you need legal basis for a validation decision or to verify specif
     
     def _create_system_prompt(self) -> str:
         """System prompt 생성"""
-        rag_tool_desc = """6. **rag_lookup**: Search FDA legal documents using ChromaDB vector search (⭐ NEW!)
-   - Use when you need legal basis or want to verify FDA regulation details
-   - Example: "What does 21 CFR 101.22 say about flavor labeling?"
+        rag_tool_desc = """6. **rag_lookup**: Search FDA legal documents using ChromaDB vector search (⭐ PRIORITY!)
+   - 891 documents from 21 CFR, FDA Guidance, and nutrition labeling resources
+   - Use this to find legal basis for EVERY compliance issue
+   - Example: "What are the requirements for nutrition labeling?" or "What nutrients must be on labels?"
+""" if self.use_rag else ""
+        
+        rag_strategy = """6. **Use rag_lookup to find legal references** - IMPORTANT: For each issue you find, look up the relevant CFR regulation!
+""" if self.use_rag else ""
+        
+        rag_reminder = """- **IMPORTANT**: Use rag_lookup extensively to cite specific CFR sections for each compliance issue
+- Dictionary lookup often returns "NOT FOUND" - use RAG to verify if ingredients are actually allowed
 """ if self.use_rag else ""
         
         return f"""You are an FDA food labeling compliance expert AI agent.
 Your task is to validate food labels against FDA regulations (21 CFR 101).
 
 You have access to these tools:
-1. **dictionary_lookup**: Check if ingredient/nutrient names are FDA-approved
+1. **dictionary_lookup**: Check if ingredient/nutrient names are FDA-approved  
 2. **convert_units**: Convert Korean units (ml, g) to US units (fl oz, oz)
 3. **check_required_nutrients**: Verify all 15 required nutrients are present
 4. **calculate_nutrition**: Validate calorie calculations and %DV
 5. **check_added_sugars_format**: Verify "Includes Xg Added Sugars (Y%)" format
+6. **check_label_formatting**: Verify font sizes, indentation, dividers per 21 CFR 101.9(d)
 {rag_tool_desc}
 **Validation Strategy:**
 1. First, identify units and check if conversion is needed
-2. Check if all required nutrients are present
+2. Check if all required nutrients are present using check_required_nutrients
 3. Validate nutrition calculations
 4. Check formatting (e.g., Added Sugars)
 5. Verify ingredient/nutrient names against dictionary
-6. {"Use RAG to get legal references for any compliance issues" if self.use_rag else ""}
-
+6. Check label formatting (fonts, indentation, dividers) using check_label_formatting
+{rag_strategy}
 **Important:**
 - Be thorough and systematic
 - Call tools as needed to verify compliance
 - Identify ALL issues (missing items, incorrect formats, calculation errors)
-- {"When uncertain about FDA regulations, use rag_lookup for authoritative answers" if self.use_rag else ""}
-- Think step-by-step
+{rag_reminder}- Think step-by-step
 
-After using all necessary tools, provide your final analysis."""
+**Special Instruction for Dictionary Lookup:**
+- If dictionary_lookup returns found=false for an ingredient/nutrient:
+  1. DO NOT immediately report it as an error
+  2. Use rag_lookup to verify if it's FDA-approved (e.g., "Is [term] allowed as an ingredient per FDA?")
+  3. ONLY report as error if RAG confirms it's truly non-compliant or misspelled
+  4. If RAG confirms it's FDA-approved (GRAS, common name, etc.), DO NOT report as error
+
+After using all necessary tools, provide your final analysis with legal citations."""
 
     def _create_user_message(self, label_data: Dict) -> str:
         """User message 생성"""
@@ -445,11 +489,12 @@ Identify all FDA compliance issues and use the available tools to verify."""
                 result = self.unit_converter.convert(label_data)
                 
                 # ConversionResult → dict
+                result_dict = result.to_dict()
                 return {
                     "success": True,
-                    "conversions": result.conversions,
-                    "warnings": result.warnings,
-                    "summary": result.summary,
+                    "conversions": result_dict.get("conversions", []),
+                    "warnings": result_dict.get("warnings", []),
+                    "summary": result_dict.get("summary", {}),
                     "message": f"Converted using FDA rules (rounding, zero-display, etc.)"
                 }
             except Exception as e:
@@ -462,23 +507,40 @@ Identify all FDA compliance issues and use the available tools to verify."""
         elif name == "check_required_nutrients":
             # ✅ tools/required_nutrients_checker.py 사용 (final/steps/step7과 동일)
             try:
-                # LLM args → label_data 변환
-                label_data = {
-                    "nutrition_info": {
-                        "nutrients": args["nutrients"]
+                # Use actual label_data from HTML, not LLM's list
+                # This ensures we check what's ACTUALLY in the label
+                if hasattr(self, 'current_label_data'):
+                    label_data = self.current_label_data
+                else:
+                    # Fallback: use LLM's list (less accurate)
+                    nutrients_list = args["nutrients"]
+                    nutrients_dict = {name: "present" for name in nutrients_list}
+                    label_data = {
+                        "nutrition_info": {
+                            "nutrients": nutrients_dict,
+                            "calories": "present"
+                        }
                     }
-                }
                 
                 result = self.nutrient_checker.validate(label_data)
                 
+                # RequiredNutrientsChecker returns "missing_required", not "missing"
+                missing = result.get("missing_required", result.get("missing", []))
+                
+                # Calculate which nutrients are present
+                nutrition_info = label_data.get("nutrition_info", {})
+                nutrients = nutrition_info.get("nutrients", {})
+                present = list(nutrients.keys())
+                
                 return {
+                    "success": True,
                     "required": result.get("required", []),
-                    "found": result.get("present", []),
-                    "missing": result.get("missing", []),
+                    "found": present,
+                    "missing": missing,
                     "total_required": len(result.get("required", [])),
-                    "total_found": len(result.get("present", [])),
-                    "is_complete": len(result.get("missing", [])) == 0,
-                    "message": f"Required nutrients check: {len(result.get('missing', []))} missing"
+                    "total_found": len(present),
+                    "is_complete": len(missing) == 0,
+                    "message": f"Found {len(present)} nutrients. Missing {len(missing)} required nutrients: {', '.join(missing) if missing else 'None'}"
                 }
             except Exception as e:
                 return {
@@ -522,20 +584,34 @@ Identify all FDA compliance issues and use the available tools to verify."""
         elif name == "check_added_sugars_format":
             # ✅ tools/added_sugars_breakdown.py 사용 (final/steps/step9와 동일)
             try:
-                # LLM args → label_data 변환
-                label_data = {
-                    "nutrition_info": {
-                        "nutrients": {
-                            "Added Sugars": args["added_sugars_text"]
+                # Use actual label_data instead of LLM's limited input
+                if hasattr(self, 'current_label_data'):
+                    label_data = self.current_label_data
+                else:
+                    # Fallback: construct minimal label_data from LLM args
+                    label_data = {
+                        "nutrition_info": {
+                            "nutrients": {
+                                "Added Sugars": args["added_sugars_text"]
+                            }
                         }
                     }
-                }
                 
                 result = self.sugar_breakdown.process(label_data)
+                formatted_display = result.get("formatted_display", {})
+                
+                # Extract correct format with proper %DV
+                suggested_format = "Includes Xg Added Sugars Y%"
+                if formatted_display and "Added Sugars" in formatted_display:
+                    added_sugars_info = formatted_display["Added Sugars"]
+                    if isinstance(added_sugars_info, dict):
+                        suggested_format = added_sugars_info.get("display", suggested_format)
                 
                 return {
+                    "success": result.get("success", True),
                     "current_format": args["added_sugars_text"],
-                    "required_format": "Includes Xg Added Sugars (Y%)",
+                    "required_format": suggested_format,
+                    "formatted_display": formatted_display,
                     "errors": result.get("errors", []),
                     "warnings": result.get("warnings", []),
                     "is_valid": len(result.get("errors", [])) == 0,
@@ -546,6 +622,35 @@ Identify all FDA compliance issues and use the available tools to verify."""
                     "success": False,
                     "error": str(e),
                     "message": f"Sugar format check failed: {str(e)}"
+                }
+        
+        elif name == "check_label_formatting":
+            # CSS 스타일 검증
+            try:
+                # Use stored HTML content
+                if hasattr(self, 'current_html_content'):
+                    html_content = self.current_html_content
+                else:
+                    return {
+                        "success": False,
+                        "error": "HTML content not available",
+                        "message": "Cannot validate formatting without HTML content"
+                    }
+                
+                result = self.style_validator.validate(html_content)
+                
+                return {
+                    "success": result["success"],
+                    "errors": result["errors"],
+                    "warnings": result["warnings"],
+                    "total_issues": result["total_issues"],
+                    "message": f"Style validation: {len(result['errors'])} errors, {len(result['warnings'])} warnings"
+                }
+            except Exception as e:
+                return {
+                    "success": False,
+                    "error": str(e),
+                    "message": f"Style validation failed: {str(e)}"
                 }
         
         elif name == "rag_lookup":
@@ -584,65 +689,139 @@ Identify all FDA compliance issues and use the available tools to verify."""
             raise ValueError(f"Unknown tool: {name}")
     
     def _process_tool_result(self, tool_name: str, args: Dict, result: Dict):
-        """Tool 결과를 output_errors 형식으로 변환"""
+        """
+        Tool 결과를 output_errors 형식으로 변환
         
+        Adapter 패턴 사용:
+        - Tool: 검증 로직만 담당 (재사용 가능)
+        - Adapter: 출력 형식 변환 담당 (유연한 형식 변경)
+        """
+        # Adapter 선택
+        adapter = AdapterFactory.get_adapter(tool_name)
+        
+        if adapter:
+            # Adapter를 통해 변환
+            errors = adapter.convert(result, args)
+            self.errors.extend(errors)
+        # dictionary_lookup, rag_lookup, calculate_nutrition은 에러 생성 안 함
+    
+    # ========== 하위 호환성을 위한 Helper Methods (곧 제거 예정) ==========
+    
+    def _process_tool_result_OLD(self, tool_name: str, args: Dict, result: Dict):
+        """
+        [DEPRECATED] 기존 방식 (참고용)
+        새 코드는 위의 _process_tool_result 사용
+        """
         if tool_name == "check_required_nutrients" and result.get("missing"):
             # Missing nutrients
             for nutrient in result["missing"]:
-                self.errors.append({
+                # Determine severity and position
+                severity = "critical" if nutrient in ["Calories", "Total Fat", "Sodium", "Saturated Fat", "Trans Fat"] else "warning"
+                
+                # Special handling for indented nutrients
+                if nutrient == "Saturated Fat":
+                    position_info = "Under Total Fat, indented"
+                    instruction = "Insert this line under 'Total Fat' and indent it"
+                elif nutrient == "Trans Fat":
+                    position_info = "Under Saturated Fat, indented"
+                    instruction = "Insert this line under 'Saturated Fat' and indent it"
+                    note = "Trans Fat does not require %DV"
+                elif nutrient == "Dietary Fiber":
+                    position_info = "Under Total Carbohydrate, indented"
+                    instruction = "Insert this line under 'Total Carbohydrate' and indent it"
+                elif nutrient in ["Vitamin D", "Calcium", "Iron", "Potassium"]:
+                    position_info = "After Protein, at the bottom section"
+                    instruction = f"Add this line at the bottom of the nutrient list, after Protein"
+                else:
+                    position_info = "In appropriate section"
+                    instruction = f"Add '{self._get_nutrient_example(nutrient)}' to Nutrition Facts"
+                
+                # Build error entry
+                error_entry = {
                     "location": {
                         "selector": "div.nutrition-facts",
                         "element_type": "nutrition-facts"
                     },
                     "missing": {
                         "item": nutrient,
-                        "severity": "critical" if nutrient in ["Calories", "Total Fat", "Sodium"] else "warning",
+                        "severity": severity,
                         "message": f"{nutrient} is required per 21 CFR 101.9"
                     },
                     "answer": {
                         "action": "add",
-                        "suggestion": f"Add '{nutrient} 0mcg (0%)' to Nutrition Facts label" if "Vitamin" in nutrient else f"Add '{nutrient} 0g' to Nutrition Facts label",
-                        "example": self._get_nutrient_example(nutrient)
+                        "suggestion": f"Add '{self._get_nutrient_example(nutrient)}' to Nutrition Facts label",
+                        "example": self._get_nutrient_example(nutrient),
+                        "instruction": instruction,
+                        "position": position_info
                     },
                     "reference": {
-                        "regulation": "21 CFR 101.9(c)",
-                        "guidance": f"{nutrient} is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.",
+                        "regulation": self._get_nutrient_cfr(nutrient),
+                        "guidance": self._get_nutrient_guidance(nutrient),
                         "sources": [
                             {"source": "21 CFR 101.9 (Nutrition labeling of food)", "category": "legal"}
                         ]
                     }
-                })
+                }
+                
+                # Add note for Trans Fat
+                if nutrient == "Trans Fat":
+                    error_entry["answer"]["note"] = "Trans Fat does not require %DV"
+                
+                self.errors.append(error_entry)
         
         elif tool_name == "convert_units" and result.get("success"):
-            # Unit conversion needed
-            self.errors.append({
-                "location": {
-                    "selector": "div.nutrition-facts",
-                    "element_type": "serving-size"
-                },
-                "incorrect": {
-                    "current_value": result["original"],
-                    "issue": "Non-US unit detected",
-                    "severity": "warning",
-                    "message": "Serving size must use US customary units for FDA labels"
-                },
-                "answer": {
-                    "action": "replace",
-                    "current": result["original"],
-                    "suggested": result["converted"],
-                    "instruction": f"Change serving size from '{result['original']}' to '{result['converted']}'"
-                },
-                "reference": {
-                    "regulation": "21 CFR 101.9(b)(5)",
-                    "guidance": "Serving sizes must be expressed in both household measures and metric measures, with household measures listed first.",
-                    "sources": [
-                        {"source": "21 CFR 101.9 (Nutrition labeling of food)", "category": "legal"}
-                    ]
-                }
-            })
+            # Unit conversion needed - only for serving size
+            conversions = result.get("conversions", [])
+            for conversion in conversions:
+                field = conversion.get("field", "")
+                original = conversion.get("original", "N/A")
+                converted = conversion.get("converted", "N/A")
+                
+                # Only create error for actual serving size conversions
+                # Skip nutrients (mg, g are already FDA-approved units for nutrients)
+                if "serving" in field.lower():
+                    self.errors.append({
+                        "location": {
+                            "selector": "div.nutrition-facts",
+                            "element_type": "serving-size"
+                        },
+                        "incorrect": {
+                            "current_value": original,
+                            "issue": "Serving size format needs adjustment",
+                            "severity": "critical",
+                            "message": "Serving size should include both US and metric units"
+                        },
+                        "answer": {
+                            "action": "replace",
+                            "current": original,
+                            "suggested": converted,
+                            "instruction": f"Change serving size from '{original}' to '{converted}'"
+                        },
+                        "reference": {
+                            "regulation": "21 CFR 101.9(b)(5)",
+                            "guidance": "Serving sizes must be expressed in both household measures and metric measures, with household measures listed first.",
+                            "sources": [
+                                {"source": "21 CFR 101.9 (Nutrition labeling of food)", "category": "legal"}
+                            ]
+                        }
+                    })
+                    break  # Only report serving size once
         
         elif tool_name == "check_added_sugars_format" and not result.get("is_valid"):
             # Added Sugars format issue
+            suggested_format = result.get("required_format", "Includes Xg Added Sugars Y%")
+            
+            # Extract Total Sugars and Added Sugars amounts for example
+            formatted_display = result.get("formatted_display", {})
+            total_sugars_amount = "Xg"
+            added_sugars_display = suggested_format
+            
+            if formatted_display:
+                if "Total Sugars" in formatted_display:
+                    total_sugars_amount = formatted_display["Total Sugars"]
+                if "Added Sugars" in formatted_display and isinstance(formatted_display["Added Sugars"], dict):
+                    added_sugars_display = formatted_display["Added Sugars"].get("display", suggested_format)
+            
             self.errors.append({
                 "location": {
                     "selector": "div.nutrition-facts .nutrient-added-sugars",
@@ -657,9 +836,9 @@ Identify all FDA compliance issues and use the available tools to verify."""
                 "answer": {
                     "action": "reformat",
                     "current": result["current_format"],
-                    "suggested": result["required_format"],
-                    "instruction": f"Change format to: '{result['required_format']}' (indented under Total Sugars)",
-                    "example": "Total Sugars 27g\n  Includes 27g Added Sugars (27%)"
+                    "suggested": suggested_format,
+                    "instruction": f"Change format to: '{suggested_format}' (indented under Total Sugars)",
+                    "example": f"Total Sugars {total_sugars_amount}\n  {added_sugars_display}"
                 },
                 "reference": {
                     "regulation": "21 CFR 101.9(c)(6)(iii)",
@@ -670,35 +849,70 @@ Identify all FDA compliance issues and use the available tools to verify."""
                 }
             })
         
-        elif tool_name == "dictionary_lookup" and not result.get("found"):
-            # Term not found in dictionary (potential typo or non-standard term)
-            category = result["category"]
-            term = result["term"]
+        elif tool_name == "check_label_formatting":
+            # CSS 스타일 검증 결과 처리
+            if result.get("errors"):
+                for error in result["errors"]:
+                    self.errors.append({
+                        "location": {
+                            "selector": "div.nutrition-facts",
+                            "element_type": "formatting"
+                        },
+                        "incorrect": {
+                            "current_value": error.get("current", "N/A"),
+                            "issue": error.get("message", "Formatting issue"),
+                            "severity": error.get("severity", "warning"),
+                            "message": error.get("message", "")
+                        },
+                        "answer": {
+                            "action": "adjust",
+                            "current": error.get("current", "N/A"),
+                            "suggested": error.get("required", "N/A"),
+                            "instruction": f"Adjust {error.get('field', 'formatting')} to meet FDA requirements"
+                        },
+                        "reference": {
+                            "regulation": error.get("regulation", "21 CFR 101.9(d)"),
+                            "guidance": f"Label formatting must meet FDA requirements for {error.get('field', 'visibility')}",
+                            "sources": [
+                                {"source": "21 CFR 101.9 (Nutrition labeling of food)", "category": "legal"}
+                            ]
+                        }
+                    })
             
-            self.errors.append({
-                "location": {
-                    "selector": f"div.{'nutrition-facts' if category == 'nutrient' else 'ingredients-section'}",
-                    "element_type": category
-                },
-                "incorrect": {
-                    "current_value": term,
-                    "issue": f"{category.capitalize()} not found in FDA dictionary",
-                    "severity": "info",
-                    "message": f"'{term}' may be a typo or non-standard term. Verify spelling."
-                },
-                "answer": {
-                    "action": "verify",
-                    "instruction": f"Manually verify '{term}' spelling against FDA approved {category} list",
-                    "note": "This term was not found in the FDA dictionary. It may be correct but uncommon, or it may be a typo."
-                },
-                "reference": {
-                    "regulation": "21 CFR 101.4" if category == "ingredient" else "21 CFR 101.9",
-                    "guidance": f"{category.capitalize()}s must use FDA-approved common or usual names.",
-                    "sources": [
-                        {"source": "FDA Ingredient Dictionary (extracted from official PDFs)", "category": "dictionary"}
-                    ]
-                }
-            })
+            if result.get("warnings"):
+                for warning in result["warnings"]:
+                    self.errors.append({
+                        "location": {
+                            "selector": "div.nutrition-facts",
+                            "element_type": "formatting"
+                        },
+                        "incorrect": {
+                            "current_value": warning.get("current", "N/A"),
+                            "issue": warning.get("message", "Formatting warning"),
+                            "severity": warning.get("severity", "info"),
+                            "message": warning.get("message", "")
+                        },
+                        "answer": {
+                            "action": "adjust",
+                            "current": warning.get("current", "N/A"),
+                            "suggested": warning.get("required", "N/A"),
+                            "instruction": f"Consider adjusting {warning.get('field', 'formatting')} for better compliance"
+                        },
+                        "reference": {
+                            "regulation": warning.get("regulation", "21 CFR 101.9(d)"),
+                            "guidance": f"Recommended formatting for {warning.get('field', 'readability')}",
+                            "sources": [
+                                {"source": "21 CFR 101.9 (Nutrition labeling of food)", "category": "legal"}
+                            ]
+                        }
+                    })
+        
+        elif tool_name == "dictionary_lookup" and not result.get("found"):
+            # Term not found in dictionary
+            # DO NOT automatically add as error - let LLM verify via RAG first
+            # LLM will use rag_lookup to confirm if the term is FDA-approved
+            # Only report as error if RAG confirms it's truly non-compliant
+            pass  # LLM handles this via RAG verification
     
     def _get_nutrient_example(self, nutrient: str) -> str:
         """영양소별 예시 제공"""
@@ -715,6 +929,37 @@ Identify all FDA compliance issues and use the available tools to verify."""
             "Added Sugars": "Includes 0g Added Sugars (0%)"
         }
         return examples.get(nutrient, f"{nutrient} 0g")
+    
+    def _get_nutrient_cfr(self, nutrient: str) -> str:
+        """영양소별 CFR 참조"""
+        cfr_refs = {
+            "Saturated Fat": "21 CFR 101.9(c)(2)(i)",
+            "Trans Fat": "21 CFR 101.9(c)(2)(ii)",
+            "Cholesterol": "21 CFR 101.9(c)(3)",
+            "Dietary Fiber": "21 CFR 101.9(c)(6)(i)",
+            "Total Sugars": "21 CFR 101.9(c)(6)(ii)",
+            "Added Sugars": "21 CFR 101.9(c)(6)(iii)",
+            "Vitamin D": "21 CFR 101.9(c)(8)(ii)(A)",
+            "Calcium": "21 CFR 101.9(c)(8)(ii)(B)",
+            "Iron": "21 CFR 101.9(c)(8)(ii)(C)",
+            "Potassium": "21 CFR 101.9(c)(8)(ii)(D)"
+        }
+        return cfr_refs.get(nutrient, "21 CFR 101.9(c)")
+    
+    def _get_nutrient_guidance(self, nutrient: str) -> str:
+        """영양소별 가이던스"""
+        guidance = {
+            "Saturated Fat": "Saturated Fat is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels. It must be indented under Total Fat.",
+            "Trans Fat": "Trans Fat must be declared immediately after Saturated Fat. No %DV is required for Trans Fat.",
+            "Vitamin D": "Vitamin D is one of the four mandatory micronutrients (Vitamin D, Calcium, Iron, Potassium) that must be declared on FDA labels.",
+            "Calcium": "Calcium is one of the four mandatory micronutrients that must be declared on FDA labels.",
+            "Iron": "Iron is one of the four mandatory micronutrients that must be declared on FDA labels.",
+            "Potassium": "Potassium is one of the four mandatory micronutrients that must be declared on FDA labels.",
+            "Dietary Fiber": "Dietary Fiber must be declared and indented under Total Carbohydrate.",
+            "Total Sugars": "Total Sugars must be declared and indented under Total Carbohydrate.",
+            "Added Sugars": "Added Sugars must be declared as 'Includes Xg Added Sugars' indented under Total Sugars."
+        }
+        return guidance.get(nutrient, f"{nutrient} is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.")
     
     def save_output(self, output: Dict, output_file: str):
         """결과를 JSON 파일로 저장"""
@@ -734,6 +979,10 @@ if __name__ == "__main__":
         sys.exit(1)
     
     html_file = sys.argv[1]
+    
+    # Read raw HTML content for CSS validation
+    with open(html_file, 'r', encoding='utf-8') as f:
+        html_content = f.read()
     
     # HTML 파싱 (기존 parser 사용)
     from parsers.html_parser import HTMLParser
@@ -760,7 +1009,8 @@ if __name__ == "__main__":
     agent = AutonomousValidatorAgent(max_iterations=15, use_rag=True)
     result = agent.validate_label(
         label_data=label_data,
-        html_file=Path(html_file).name
+        html_file=Path(html_file).name,
+        html_content=html_content
     )
     
     # 결과 출력

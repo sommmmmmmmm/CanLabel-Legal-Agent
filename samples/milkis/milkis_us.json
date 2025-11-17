@@ -1,0 +1,115 @@
+{
+  "product_info": {
+    "product_type": "Carbonated Soft Drink",
+    "brand": null,
+    "best_before": "See bottom of the can"
+  },
+  "nutrition_facts": {
+    "serving_size": {
+      "amount": "8.45 fl oz",
+      "servings_per_container": "About 1"
+    },
+    "calories": "130",
+    "total_fat": {
+      "amount": "0 g",
+      "daily_value": "0%"
+    },
+    "saturated_fat": {
+      "amount": "0 g",
+      "daily_value": "0%"
+    },
+    "trans_fat": {
+      "amount": "0 g",
+      "daily_value": null
+    },
+    "cholesterol": {
+      "amount": "0 mg",
+      "daily_value": "0%"
+    },
+    "sodium": {
+      "amount": "16 mg",
+      "daily_value": "1%"
+    },
+    "total_carbohydrate": {
+      "amount": "31 g",
+      "daily_value": "10%"
+    },
+    "dietary_fiber": null,
+    "total_sugars": {
+      "amount": "31 g",
+      "daily_value": "31%"
+    },
+    "added_sugars": {
+      "amount": "31 g",
+      "daily_value": "31%"
+    },
+    "protein": {
+      "amount": "Less than 1 g",
+      "daily_value": "1%"
+    },
+    "vitamin_d": null,
+    "calcium": null,
+    "iron": null,
+    "potassium": null
+  },
+  "ingredients": {
+    "list": [
+      "Purified Water",
+      "High Fructose Corn Syrup",
+      "Sugar",
+      "Mixed Milk Powder (Skim Milk Powder, Whey Powder)",
+      "Soy Polysaccharide",
+      "Carbon Dioxide",
+      "Citric Acid",
+      "Alcohol",
+      "Propylene Glycol",
+      "Triacetin",
+      "Vanillin",
+      "Orange Oil",
+      "Artificial Flavor"
+    ],
+    "allergen_info": "Contains: Milk, Soy"
+  },
+  "manufacturer": {
+    "name": "Lotte Chilsung Beverage Co., Ltd.",
+    "facilities": [
+      {
+        "facility_code": "F1",
+        "address": "28 Bukjeong Industrial Complex 1-gil, Yangsan-si, Gyeongnam",
+        "product_report_number": "1978036800228"
+      },
+      {
+        "facility_code": "F2",
+        "address": "57 Munpyeongseo-ro, Daedeok-gu, Daejeon",
+        "product_report_number": "1978061400137"
+      },
+      {
+        "facility_code": "F3",
+        "address": "17 Je 2 Gongdan 1-gil, Miyang-myeon, Anseong-si, Gyeonggi-do",
+        "product_report_number": "1984022101071"
+      },
+      {
+        "facility_code": "F4",
+        "address": "1215-30 Gungyang-ro, Ungyang-myeon, Geochang-gun, Gyeongnam",
+        "product_report_number": "19930242053"
+      },
+      {
+        "facility_code": "F5",
+        "address": "Alminung",
+        "product_report_number": "20000360372285"
+      },
+      {
+        "facility_code": "F7",
+        "address": "1215-30 Gungyang-ro, Ungyang-myeon, Geochang-gun, Gyeongnam",
+        "product_report_number": "19920624042595"
+      }
+    ]
+  },
+  "warnings": {
+    "storage": "Store in a cool place away from direct sunlight, refrigerate after opening",
+    "cautions": [
+      "Be careful as it may overflow when opened",
+      "Do not consume if the container is damaged or the contents are altered"
+    ]
+  }
+}
