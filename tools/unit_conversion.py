@@ -240,13 +240,26 @@ class UnitConversionAgent:
         """영양정보를 변환합니다."""
         converted_nutrition = {}
         
-        # 1. Serving Size 계산 (RACC 기준)
+        # 전체 용량 추출 (동적 serving size 계산용)
+        total_volume_ml = None
+        if "volume_ml" in converted:
+            total_volume_ml = converted["volume_ml"]
+        elif "volume" in converted:
+            # "12 fl oz" 형식에서 ml 추출 시도
+            volume_str = converted.get("volume", "")
+            if "ml" in volume_str.lower():
+                match = re.search(r'([\d.]+)\s*ml', volume_str, re.IGNORECASE)
+                if match:
+                    total_volume_ml = float(match.group(1))
+        
+        # 1. Serving Size 계산 (실제 용량 고려)
         if "serving_size" in nutrition_info:
             self._convert_serving_size(
                 nutrition_info["serving_size"],
                 converted_nutrition,
                 result,
-                product_type
+                product_type,
+                total_volume_ml
             )
         
         # 2. Calories 변환 (kcal → calories, 사실상 동일)
@@ -286,23 +299,70 @@ class UnitConversionAgent:
                              serving_size_str: str, 
                              converted_nutrition: Dict,
                              result: ConversionResult,
-                             product_type: str):
-        """Serving Size를 RACC 기준으로 변환"""
+                             product_type: str,
+                             total_volume_ml: Optional[float] = None):
+        """Serving Size를 실제 용량을 고려하여 동적으로 계산"""
         
-        # RACC 가져오기
-        racc_fl_oz = self.RACC_BEVERAGES.get(product_type, 8)  # 기본값 8 fl oz
+        # 기본 RACC 값
+        racc_ml = 250  # FDA RACC for carbonated beverages
         
-        converted_nutrition["serving_size"] = f"{racc_fl_oz} fl oz"
-        converted_nutrition["serving_size_ml"] = round(racc_fl_oz / self.ML_TO_FL_OZ)
+        # 실제 용량 기반 동적 계산
+        if total_volume_ml:
+            serving_ml = self._calculate_smart_serving_size(total_volume_ml, product_type)
+            note = f"Calculated based on actual volume ({total_volume_ml}ml)"
+        else:
+            # 용량 정보 없으면 RACC 사용
+            serving_ml = racc_ml
+            note = f"FDA RACC (no volume info available)"
+        
+        # ml → fl oz 변환
+        serving_fl_oz = round(serving_ml * self.ML_TO_FL_OZ, 2)
+        
+        converted_nutrition["serving_size"] = f"{serving_fl_oz} fl oz"
+        converted_nutrition["serving_size_ml"] = round(serving_ml)
         
         result.conversions.append({
             "field": "serving_size",
             "original": serving_size_str,
-            "converted": f"{racc_fl_oz} fl oz ({converted_nutrition['serving_size_ml']}ml)",
-            "racc_applied": True,
-            "racc_value": racc_fl_oz,
-            "note": f"FDA RACC for {product_type}"
+            "converted": f"{serving_fl_oz} fl oz ({round(serving_ml)}ml)",
+            "racc_applied": total_volume_ml is None,
+            "racc_value": racc_ml if not total_volume_ml else None,
+            "calculated_value": serving_ml if total_volume_ml else None,
+            "note": note
         })
+    
+    def _calculate_smart_serving_size(self, total_volume_ml: float, product_type: str) -> float:
+        """
+        실제 용량을 고려한 스마트 serving size 계산
+        
+        FDA 가이드라인:
+        - 355ml 이하 (12 fl oz 캔): 전체를 1회 제공량으로
+        - 355-591ml (12-20 fl oz): 약 1.5-2회 제공량
+        - 591ml 이상 (20 fl oz+): RACC 기준 (250ml) 유지
+        
+        Args:
+            total_volume_ml: 전체 용량 (ml)
+            product_type: 제품 타입
+        
+        Returns:
+            serving size (ml)
+        """
+        
+        # 소형 캔/병 (≤ 360ml): 전체를 1회 제공량으로
+        if total_volume_ml <= 360:
+            return total_volume_ml
+        
+        # 중형 병 (360-500ml): 절반을 1회 제공량으로
+        elif total_volume_ml <= 500:
+            return round(total_volume_ml / 2, 0)
+        
+        # 대형 병 (500-750ml): 약 2-3회 제공량 (250ml 기준)
+        elif total_volume_ml <= 750:
+            return 250
+        
+        # 초대형 (750ml+): RACC 유지 (250ml)
+        else:
+            return 250
     
     def _convert_nutrients(self, 
                           nutrients: Dict, 

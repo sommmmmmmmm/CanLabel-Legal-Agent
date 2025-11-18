@@ -1,0 +1,212 @@
+{
+  "product_name": "Hotsix",
+  "source_html": "hotsix.html",
+  "product_type": "Carbonated Soft Drink",
+  "total_errors": 7,
+  "errors": [
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "serving-size"
+      },
+      "incorrect": {
+        "current_value": "8.45fl oz",
+        "issue": "Serving size format needs adjustment",
+        "severity": "critical",
+        "message": "Serving size should include both US and metric units"
+      },
+      "answer": {
+        "action": "replace",
+        "current": "8.45fl oz",
+        "suggested": "8.45 fl oz (250ml)",
+        "instruction": "Change serving size from '8.45fl oz' to '8.45 fl oz (250ml)'"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(b)(5)",
+        "guidance": "Serving sizes must be expressed in both household measures and metric measures, with household measures listed first.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Dietary Fiber",
+        "severity": "warning",
+        "message": "Dietary Fiber is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Dietary Fiber 0g (0%)' to Nutrition Facts label",
+        "example": "Dietary Fiber 0g (0%)",
+        "instruction": "Insert this line under 'Total Carbohydrate' and indent it",
+        "position": "Under Total Carbohydrate, indented"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(6)(i)",
+        "guidance": "Dietary Fiber must be declared on the Nutrition Facts label per FDA regulations.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Vitamin D",
+        "severity": "warning",
+        "message": "Vitamin D is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Vitamin D 0mcg (0%)' to Nutrition Facts label",
+        "example": "Vitamin D 0mcg (0%)",
+        "instruction": "Add this line at the bottom of the nutrient list, after Protein",
+        "position": "After Protein, at the bottom section"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(8)(iv)",
+        "guidance": "Vitamin D must be declared on the Nutrition Facts label per FDA regulations.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Calcium",
+        "severity": "warning",
+        "message": "Calcium is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Calcium 0mg (0%)' to Nutrition Facts label",
+        "example": "Calcium 0mg (0%)",
+        "instruction": "Add this line at the bottom of the nutrient list, after Protein",
+        "position": "After Protein, at the bottom section"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(8)(iv)",
+        "guidance": "Calcium must be declared on the Nutrition Facts label per FDA regulations.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Iron",
+        "severity": "warning",
+        "message": "Iron is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Iron 0mg (0%)' to Nutrition Facts label",
+        "example": "Iron 0mg (0%)",
+        "instruction": "Add this line at the bottom of the nutrient list, after Protein",
+        "position": "After Protein, at the bottom section"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(8)(iv)",
+        "guidance": "Iron must be declared on the Nutrition Facts label per FDA regulations.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts",
+        "element_type": "nutrition-facts"
+      },
+      "missing": {
+        "item": "Potassium",
+        "severity": "warning",
+        "message": "Potassium is required per 21 CFR 101.9"
+      },
+      "answer": {
+        "action": "add",
+        "suggestion": "Add 'Potassium 0mg (0%)' to Nutrition Facts label",
+        "example": "Potassium 0mg (0%)",
+        "instruction": "Add this line at the bottom of the nutrient list, after Protein",
+        "position": "After Protein, at the bottom section"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(8)(iv)",
+        "guidance": "Potassium must be declared on the Nutrition Facts label per FDA regulations.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    },
+    {
+      "location": {
+        "selector": "div.nutrition-facts .nutrient-added-sugars",
+        "element_type": "nutrient"
+      },
+      "incorrect": {
+        "current_value": "Includes 30g Added Sugars (30%)",
+        "issue": "Incorrect Added Sugars format",
+        "severity": "warning",
+        "message": "Added Sugars must follow FDA required format"
+      },
+      "answer": {
+        "action": "reformat",
+        "current": "Includes 30g Added Sugars (30%)",
+        "suggested": "Includes 30g Added Sugars 60%",
+        "instruction": "Change format to: 'Includes 30g Added Sugars 60%' (indented under Total Sugars)",
+        "example": "Total Sugars 30g\n  Includes 30g Added Sugars 60%"
+      },
+      "reference": {
+        "regulation": "21 CFR 101.9(c)(6)(iii)",
+        "guidance": "Added sugars must be indented and formatted as 'Includes Xg Added Sugars' with %DV in parentheses.",
+        "sources": [
+          {
+            "source": "21 CFR 101.9 (Nutrition labeling of food)",
+            "category": "legal"
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "timestamp": "2025-11-18T19:41:10.433720",
+    "model": "gpt-4o-mini",
+    "iterations": 3,
+    "tool_calls": 40,
+    "final_response_available": true
+  }
+}

@@ -288,6 +288,8 @@ Use this when you need legal basis for a validation decision or to verify specif
         
         # ReAct Loop
         iteration = 0
+        final_response = None  # 최종 응답 저장
+        
         while iteration < self.max_iterations:
             iteration += 1
             print(f"\n{'='*60}")
@@ -309,7 +311,8 @@ Use this when you need legal basis for a validation decision or to verify specif
             if not assistant_message.tool_calls:
                 print("\n✅ LLM이 검증 완료 판단")
                 if assistant_message.content:
-                    print(f"\n💬 최종 응답:\n{assistant_message.content}")
+                    final_response = assistant_message.content  # 저장
+                    print(f"\n💬 최종 응답:\n{final_response}")
                 break
             
             # Tool 실행
@@ -332,9 +335,13 @@ Use this when you need legal basis for a validation decision or to verify specif
                 "timestamp": datetime.now().isoformat(),
                 "model": self.model,
                 "iterations": iteration,
-                "tool_calls": len(self.tool_calls_log)
+                "tool_calls": len(self.tool_calls_log),
+                "final_response_available": final_response is not None
             }
         }
+        
+        # final_response를 별도로 저장 (JSON에는 포함하지 않음)
+        self.final_response = final_response
         
         return output
     
@@ -475,16 +482,20 @@ Identify all FDA compliance issues and use the available tools to verify."""
             }
         
         elif name == "convert_units":
-            # ✅ tools/unit_conversion.py 사용 (final/steps/step6와 동일)
+            # ✅ tools/unit_conversion.py 사용 (실제 label_data 활용)
             try:
-                # LLM args → label_data 변환
-                label_data = {
-                    "product_name": args.get("product_name", "Unknown"),
-                    "nutrition_info": {
-                        "serving_size": f"{args['value']}{args['from_unit']}",
-                        "nutrients": args.get("nutrients", {})
+                # 실제 label_data 사용 (동적 계산을 위해 volume 정보 필요)
+                if hasattr(self, 'current_label_data'):
+                    label_data = self.current_label_data
+                else:
+                    # Fallback: LLM args → label_data 변환
+                    label_data = {
+                        "product_name": args.get("product_name", "Unknown"),
+                        "nutrition_info": {
+                            "serving_size": f"{args['value']}{args['from_unit']}",
+                            "nutrients": args.get("nutrients", {})
+                        }
                     }
-                }
                 
                 result = self.unit_converter.convert(label_data)
                 
@@ -966,10 +977,138 @@ Identify all FDA compliance issues and use the available tools to verify."""
         output_path = Path(output_file)
         output_path.parent.mkdir(parents=True, exist_ok=True)
         
+        # JSON 저장 (구조화된 에러 데이터)
         with open(output_path, 'w', encoding='utf-8') as f:
             json.dump(output, f, indent=2, ensure_ascii=False)
         
         print(f"\n💾 Output saved: {output_file}")
+        
+        # Report 저장 (최종 응답 + 요약) - 주석 처리
+        # if hasattr(self, 'final_response') and self.final_response:
+        #     report_file = output_path.with_suffix('.report.md')
+        #     self.save_report(output, report_file)
+        #     print(f"📝 Report saved: {report_file}")
+    
+    def save_report(self, output: Dict, report_file: Path):
+        """사람이 읽기 쉬운 리포트 생성 (Markdown)"""
+        report = []
+        
+        # 헤더
+        report.append("# FDA Label Validation Report")
+        report.append("")
+        report.append(f"**Product**: {output['product_name']}")
+        report.append(f"**Source**: {output['source_html']}")
+        report.append(f"**Date**: {output['metadata']['timestamp']}")
+        report.append(f"**Model**: {output['metadata']['model']}")
+        report.append("")
+        report.append("---")
+        report.append("")
+        
+        # 요약
+        report.append("## 📊 Summary")
+        report.append("")
+        report.append(f"- **Total Errors Found**: {output['total_errors']}")
+        report.append(f"- **Iterations**: {output['metadata']['iterations']}")
+        report.append(f"- **Tool Calls**: {output['metadata']['tool_calls']}")
+        report.append("")
+        
+        # 에러 통계
+        if output['errors']:
+            error_types = {}
+            for error in output['errors']:
+                if 'missing' in error:
+                    error_types['missing'] = error_types.get('missing', 0) + 1
+                elif 'incorrect' in error:
+                    error_types['incorrect'] = error_types.get('incorrect', 0) + 1
+            
+            report.append("### Error Breakdown")
+            report.append("")
+            for error_type, count in error_types.items():
+                report.append(f"- **{error_type.title()}**: {count}")
+            report.append("")
+        
+        report.append("---")
+        report.append("")
+        
+        # 최종 응답 (LLM 분석)
+        report.append("## 💬 AI Analysis")
+        report.append("")
+        if self.final_response:
+            report.append(self.final_response)
+        else:
+            report.append("*No final response available (max iterations reached)*")
+        report.append("")
+        report.append("---")
+        report.append("")
+        
+        # 상세 에러 목록
+        report.append("## 🔍 Detailed Findings")
+        report.append("")
+        
+        if not output['errors']:
+            report.append("✅ **No compliance issues found!**")
+            report.append("")
+        else:
+            for i, error in enumerate(output['errors'], 1):
+                report.append(f"### {i}. ")
+                
+                # 에러 제목
+                if 'missing' in error:
+                    item = error['missing']['item']
+                    severity = error['missing'].get('severity', 'unknown')
+                    report.append(f"Missing: {item} ({severity})")
+                elif 'incorrect' in error:
+                    issue = error['incorrect'].get('issue', 'Issue')
+                    severity = error['incorrect'].get('severity', 'unknown')
+                    report.append(f"{issue} ({severity})")
+                else:
+                    report.append("Unknown Issue")
+                
+                report.append("")
+                
+                # Location
+                if 'location' in error:
+                    loc = error['location']
+                    report.append(f"**Location**: `{loc.get('selector', 'N/A')}` ({loc.get('element_type', 'N/A')})")
+                    report.append("")
+                
+                # Answer/Suggestion
+                if 'answer' in error:
+                    ans = error['answer']
+                    report.append(f"**Action**: {ans.get('action', 'N/A')}")
+                    if 'suggestion' in ans:
+                        report.append(f"**Suggestion**: {ans['suggestion']}")
+                    if 'example' in ans:
+                        report.append(f"**Example**: `{ans['example']}`")
+                    report.append("")
+                
+                # Reference
+                if 'reference' in error:
+                    ref = error['reference']
+                    report.append(f"**Regulation**: {ref.get('regulation', 'N/A')}")
+                    if 'guidance' in ref:
+                        report.append(f"**Guidance**: {ref['guidance']}")
+                    report.append("")
+                
+                report.append("---")
+                report.append("")
+        
+        # 푸터
+        report.append("## 📚 Resources")
+        report.append("")
+        report.append("- [FDA Food Labeling Guide](https://www.fda.gov/food/guidance-regulation-food-and-dietary-supplements/food-labeling-nutrition)")
+        report.append("- [21 CFR Part 101](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101)")
+        report.append("")
+        report.append("---")
+        report.append("")
+        report.append("*Generated by CanLabel FDA Validator (Autonomous Agent)*")
+        
+        # 파일 저장
+        with open(report_file, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(report))
+        
+        # 빈 문자열 처리
+        report = [line for line in report if line != "" or report[report.index(line)-1:report.index(line)] != [""]]
 
 
 # ========== CLI 실행 ==========

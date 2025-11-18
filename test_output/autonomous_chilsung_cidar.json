@@ -50,8 +50,8 @@
         "position": "Under Total Fat, indented"
       },
       "reference": {
-        "regulation": "21 CFR 101.9(c)(2)(i)",
-        "guidance": "Saturated Fat is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels. It must be indented under Total Fat.",
+        "regulation": "21 CFR 101.9(c)(2)",
+        "guidance": "Saturated Fat must be declared on the Nutrition Facts label per FDA regulations.",
         "sources": [
           {
             "source": "21 CFR 101.9 (Nutrition labeling of food)",
@@ -79,8 +79,8 @@
         "note": "Trans Fat does not require %DV"
       },
       "reference": {
-        "regulation": "21 CFR 101.9(c)(2)(ii)",
-        "guidance": "Trans Fat must be declared immediately after Saturated Fat. No %DV is required for Trans Fat.",
+        "regulation": "21 CFR 101.9(c)(2)",
+        "guidance": "Trans Fat must be declared on the Nutrition Facts label per FDA regulations.",
         "sources": [
           {
             "source": "21 CFR 101.9 (Nutrition labeling of food)",
@@ -108,7 +108,7 @@
       },
       "reference": {
         "regulation": "21 CFR 101.9(c)(3)",
-        "guidance": "Cholesterol is a mandatory nutrient that must be declared on all FDA Nutrition Facts labels.",
+        "guidance": "Cholesterol must be declared on the Nutrition Facts label per FDA regulations.",
         "sources": [
           {
             "source": "21 CFR 101.9 (Nutrition labeling of food)",
@@ -136,7 +136,7 @@
       },
       "reference": {
         "regulation": "21 CFR 101.9(c)(6)(i)",
-        "guidance": "Dietary Fiber must be declared and indented under Total Carbohydrate.",
+        "guidance": "Dietary Fiber must be declared on the Nutrition Facts label per FDA regulations.",
         "sources": [
           {
             "source": "21 CFR 101.9 (Nutrition labeling of food)",
@@ -163,8 +163,8 @@
         "position": "After Protein, at the bottom section"
       },
       "reference": {
-        "regulation": "21 CFR 101.9(c)(8)(ii)(A)",
-        "guidance": "Vitamin D is one of the four mandatory micronutrients (Vitamin D, Calcium, Iron, Potassium) that must be declared on FDA labels.",
+        "regulation": "21 CFR 101.9(c)(8)(iv)",
+        "guidance": "Vitamin D must be declared on the Nutrition Facts label per FDA regulations.",
         "sources": [
           {
             "source": "21 CFR 101.9 (Nutrition labeling of food)",
@@ -191,8 +191,8 @@
         "position": "After Protein, at the bottom section"
       },
       "reference": {
-        "regulation": "21 CFR 101.9(c)(8)(ii)(B)",
-        "guidance": "Calcium is one of the four mandatory micronutrients that must be declared on FDA labels.",
+        "regulation": "21 CFR 101.9(c)(8)(iv)",
+        "guidance": "Calcium must be declared on the Nutrition Facts label per FDA regulations.",
         "sources": [
           {
             "source": "21 CFR 101.9 (Nutrition labeling of food)",
@@ -219,8 +219,8 @@
         "position": "After Protein, at the bottom section"
       },
       "reference": {
-        "regulation": "21 CFR 101.9(c)(8)(ii)(C)",
-        "guidance": "Iron is one of the four mandatory micronutrients that must be declared on FDA labels.",
+        "regulation": "21 CFR 101.9(c)(8)(iv)",
+        "guidance": "Iron must be declared on the Nutrition Facts label per FDA regulations.",
         "sources": [
           {
             "source": "21 CFR 101.9 (Nutrition labeling of food)",
@@ -247,8 +247,8 @@
         "position": "After Protein, at the bottom section"
       },
       "reference": {
-        "regulation": "21 CFR 101.9(c)(8)(ii)(D)",
-        "guidance": "Potassium is one of the four mandatory micronutrients that must be declared on FDA labels.",
+        "regulation": "21 CFR 101.9(c)(8)(iv)",
+        "guidance": "Potassium must be declared on the Nutrition Facts label per FDA regulations.",
         "sources": [
           {
             "source": "21 CFR 101.9 (Nutrition labeling of food)",
@@ -263,14 +263,14 @@
         "element_type": "nutrient"
       },
       "incorrect": {
-        "current_value": "Includes 27g Added Sugars (27%)",
+        "current_value": "27g",
         "issue": "Incorrect Added Sugars format",
         "severity": "warning",
         "message": "Added Sugars must follow FDA required format"
       },
       "answer": {
         "action": "reformat",
-        "current": "Includes 27g Added Sugars (27%)",
+        "current": "27g",
         "suggested": "Includes 27g Added Sugars 54%",
         "instruction": "Change format to: 'Includes 27g Added Sugars 54%' (indented under Total Sugars)",
         "example": "Total Sugars 27g\n  Includes 27g Added Sugars 54%"
@@ -288,9 +288,10 @@
     }
   ],
   "metadata": {
-    "timestamp": "2025-11-17T16:04:32.276774",
+    "timestamp": "2025-11-18T19:37:22.946930",
     "model": "gpt-4o-mini",
     "iterations": 3,
-    "tool_calls": 17
+    "tool_calls": 8,
+    "final_response_available": true
   }
 }

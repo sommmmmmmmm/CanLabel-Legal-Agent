@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-HTML to RAG Validation Agent
+HTML to RAG Validation Agent (Qdrant Version)
 HTML 파일을 input으로 받아 RAG 검증 후 지정된 구조의 JSON 출력
 
 구조:
@@ -25,9 +25,9 @@ load_dotenv()
 from openai import OpenAI
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
-# ChromaDB
-import chromadb
-from chromadb.utils import embedding_functions
+# Qdrant
+from qdrant_client import QdrantClient
+from qdrant_client.models import Filter, FieldCondition, MatchValue
 
 # BeautifulSoup
 try:
@@ -40,67 +40,88 @@ except ImportError:
 
 
 class HTMLRAGValidator:
-    """HTML RAG 검증 에이전트"""
+    """HTML RAG 검증 에이전트 (Qdrant Version)"""
     
-    def __init__(self, chromadb_path: str = "data/chromadb"):
+    def __init__(
+        self, 
+        qdrant_path: str = "data/qdrant",
+        collection_name: str = "fda_regulations",
+        use_cloud: bool = False,
+        qdrant_url: str = None,
+        qdrant_api_key: str = None,
+        chromadb_path: str = None  # 하위 호환성
+    ):
         """초기화"""
-        print("🔧 HTML RAG Validator 초기화...\n")
+        print("🔧 HTML RAG Validator 초기화 (Qdrant)...\n")
         
-        self.chromadb_path = Path(chromadb_path)
+        # chromadb_path가 제공되면 qdrant_path로 변환 (하위 호환성)
+        if chromadb_path:
+            qdrant_path = chromadb_path.replace("chromadb", "qdrant")
+        
+        self.qdrant_path = Path(qdrant_path)
+        self.collection_name = collection_name
+        self.use_cloud = use_cloud
         self.client = None
-        self.collection = None
         self.element_locations = {}
         
-        self._initialize_chromadb()
+        self._initialize_qdrant(qdrant_url, qdrant_api_key)
     
-    def _initialize_chromadb(self):
-        """ChromaDB 초기화"""
+    def _initialize_qdrant(self, qdrant_url: str = None, qdrant_api_key: str = None):
+        """Qdrant 초기화"""
         try:
-            print(f"🔵 ChromaDB 로딩: {self.chromadb_path}")
+            if self.use_cloud:
+                print(f"🟢 Qdrant Cloud 연결: {qdrant_url}")
+                self.client = QdrantClient(
+                    url=qdrant_url or os.getenv("QDRANT_URL"),
+                    api_key=qdrant_api_key or os.getenv("QDRANT_API_KEY")
+                )
+            else:
+                print(f"🟢 로컬 Qdrant 로딩: {self.qdrant_path}")
+                self.client = QdrantClient(path=str(self.qdrant_path))
             
-            # Persistent client
-            self.client = chromadb.PersistentClient(path=str(self.chromadb_path))
+            # 컬렉션 확인
+            collections = self.client.get_collections().collections
+            collection_names = [c.name for c in collections]
+            print(f"   사용 가능한 컬렉션: {collection_names}")
             
-            # OpenAI embedding
-            openai_ef = embedding_functions.OpenAIEmbeddingFunction(
-                api_key=os.getenv("OPENAI_API_KEY"),
-                model_name="text-embedding-3-small"
-            )
-            
-            # 컬렉션 목록
-            collections = self.client.list_collections()
-            print(f"   사용 가능한 컬렉션: {[c.name for c in collections]}")
-            
-            if not collections:
-                print("❌ ChromaDB 컬렉션 없음")
+            if self.collection_name not in collection_names:
+                print(f"❌ 컬렉션 '{self.collection_name}' 없음")
+                print(f"   build_qdrant.py를 먼저 실행하세요.")
                 sys.exit(1)
             
-            # 첫 번째 컬렉션 사용
-            collection_name = collections[0].name
-            self.collection = self.client.get_collection(
-                name=collection_name,
-                embedding_function=openai_ef
-            )
-            
-            count = self.collection.count()
-            print(f"✅ '{collection_name}' 로딩 완료: {count}개 문서\n")
+            # 컬렉션 정보
+            collection_info = self.client.get_collection(collection_name=self.collection_name)
+            count = collection_info.points_count
+            print(f"✅ '{self.collection_name}' 로딩 완료: {count}개 문서\n")
             
         except Exception as e:
-            print(f"❌ ChromaDB 초기화 실패: {e}")
+            print(f"❌ Qdrant 초기화 실패: {e}")
             import traceback
             traceback.print_exc()
             sys.exit(1)
     
+    def _get_embedding(self, text: str) -> List[float]:
+        """OpenAI로 텍스트 임베딩 생성"""
+        response = client.embeddings.create(
+            model="text-embedding-3-small",
+            input=text
+        )
+        return response.data[0].embedding
+    
     def query_rag(self, question: str, n_results: int = 3) -> Dict[str, Any]:
         """RAG 쿼리"""
         try:
-            # ChromaDB 검색
-            results = self.collection.query(
-                query_texts=[question],
-                n_results=n_results
-            )
+            # 쿼리 임베딩 생성
+            query_embedding = self._get_embedding(question)
             
-            if not results['documents'][0]:
+            # Qdrant 검색 (query 메서드 사용)
+            search_results = self.client.query_points(
+                collection_name=self.collection_name,
+                query=query_embedding,
+                limit=n_results
+            ).points
+            
+            if not search_results:
                 return {
                     "answer": "관련 문서를 찾을 수 없습니다.",
                     "sources": []
@@ -110,15 +131,19 @@ class HTMLRAGValidator:
             context_parts = []
             sources = []
             
-            for i, (doc, metadata) in enumerate(zip(results['documents'][0], results['metadatas'][0])):
-                source = metadata.get('source', 'Unknown')
+            for i, point in enumerate(search_results):
+                payload = point.payload
+                doc_text = payload.get('text', '')
+                source = payload.get('source', 'Unknown')
+                
                 context_parts.append(f"[Document {i+1} from {source}]")
-                context_parts.append(doc)
+                context_parts.append(doc_text)
                 context_parts.append("")
                 
                 sources.append({
                     "source": source,
-                    "category": metadata.get('category', 'unknown')
+                    "category": payload.get('category', 'unknown'),
+                    "score": getattr(point, 'score', 1.0)
                 })
             
             context = "\n".join(context_parts)
@@ -157,249 +182,96 @@ Provide a detailed answer with specific FDA regulation references."""
         except Exception as e:
             print(f"      ⚠️  RAG 오류: {e}")
             return {
-                "answer": f"쿼리 실패: {str(e)}",
+                "answer": f"RAG 검색 실패: {str(e)}",
                 "sources": []
             }
     
-    def get_css_selector(self, element) -> str:
-        """CSS selector 생성"""
-        if not element:
-            return ""
+    def validate_html(self, html_file: Path, output_file: Path = None) -> Dict[str, Any]:
+        """
+        HTML 파일 검증 (Qdrant RAG 사용)
         
-        # 간단한 selector 생성
-        classes = element.get("class", [])
-        if classes:
-            return f"{element.name}.{'.'.join(classes)}"
-        return element.name
-    
-    def parse_html(self, html_file: Path) -> tuple[BeautifulSoup, Dict[str, Any]]:
-        """HTML 파싱 + 기본 데이터 추출"""
+        Args:
+            html_file: HTML 파일 경로
+            output_file: 출력 JSON 파일 경로 (선택)
+        
+        Returns:
+            검증 결과 (output_errors_sample 형식)
+        """
+        print(f"\n🔍 HTML 검증 시작: {html_file}")
+        
+        # HTML 파싱
         with open(html_file, 'r', encoding='utf-8') as f:
             html_content = f.read()
         
         soup = BeautifulSoup(html_content, 'html.parser')
         
-        # 기본 정보 추출
-        label_data = {
-            "product_name": html_file.stem.replace('_', ' ').title(),
-            "product_type": None,
-            "nutrition_facts": {},
-            "ingredients": {}
-        }
+        # 제품명 추출
+        product_name = soup.find('h1', class_='product-name')
+        product_name = product_name.get_text(strip=True) if product_name else "Unknown"
         
-        # Product Type
-        product_info_section = soup.find('div', class_='section-title', string='PRODUCT INFO:')
-        if product_info_section:
-            type_div = product_info_section.find_next('div')
-            if type_div and 'Type:' in type_div.get_text():
-                type_match = re.search(r'Type:\s*(.+)', type_div.get_text(strip=True))
-                if type_match:
-                    label_data["product_type"] = type_match.group(1)
+        # 영양정보 추출
+        nutrition_facts = soup.find('div', class_='nutrition-facts')
         
-        # Nutrition Facts 섹션 찾기
-        nutrition_section = soup.find('div', class_='nutrition-facts')
-        if nutrition_section:
-            # 영양소 파싱
-            nutrient_divs = nutrition_section.find_all('div', class_='nutrient')
-            for div in nutrient_divs:
-                text = div.get_text(strip=True).lower()
-                if 'vitamin d' in text or 'calcium' in text or 'iron' in text or 'potassium' in text:
-                    # 이미 있는 경우
-                    if 'vitamin d' in text:
-                        label_data["nutrition_facts"]["vitamin_d"] = True
-                    elif 'calcium' in text:
-                        label_data["nutrition_facts"]["calcium"] = True
-                    elif 'iron' in text:
-                        label_data["nutrition_facts"]["iron"] = True
-                    elif 'potassium' in text:
-                        label_data["nutrition_facts"]["potassium"] = True
-        
-        # Ingredients 섹션
-        ingredients_section = soup.find('div', class_='section-title', string='INGREDIENTS:')
-        if ingredients_section:
-            ingredients_div = ingredients_section.find_next('div')
-            if ingredients_div:
-                ingredients_text = ingredients_div.get_text(strip=True)
-                label_data["ingredients"]["text"] = ingredients_text
-        
-        return soup, label_data
-    
-    def validate_html(self, html_file: Path) -> Dict[str, Any]:
-        """HTML 파일 검증"""
-        product_name = html_file.stem.replace('_', ' ').title()
-        print(f"📄 처리 중: {product_name}")
-        
-        # 1. HTML 파싱
-        print(f"  ├─ HTML 파싱...")
-        soup, label_data = self.parse_html(html_file)
-        print(f"  │  └─ ✅ 완료")
-        
-        # 2. RAG 검증
-        print(f"  ├─ RAG 검증...")
+        # RAG 검증 수행
         errors = []
         
-        # Nutrition Facts 검증
-        nutrition_section = soup.find('div', class_='nutrition-facts')
-        nutrition_selector = self.get_css_selector(nutrition_section) if nutrition_section else "div.nutrition-facts"
-        
-        # 권장 영양소 체크
-        optional_nutrients = {
-            "vitamin_d": "Vitamin D",
-            "calcium": "Calcium",
-            "iron": "Iron",
-            "potassium": "Potassium"
-        }
-        
-        missing_nutrients = [name for key, name in optional_nutrients.items() 
-                           if not label_data["nutrition_facts"].get(key)]
-        
-        if missing_nutrients:
-            rag = self.query_rag(
-                f"Are {', '.join(missing_nutrients)} required on FDA nutrition labels?"
-            )
+        if nutrition_facts:
+            # 예시: 영양성분표 검증
+            rag_query = f"""
+What are the FDA requirements for Nutrition Facts labels?
+Which nutrients are mandatory?
+"""
+            rag_result = self.query_rag(rag_query, n_results=3)
             
-            for key, name in optional_nutrients.items():
-                if not label_data["nutrition_facts"].get(key):
-                    errors.append({
-                        "location": {
-                            "selector": nutrition_selector,
-                            "element_type": "nutrition-facts"
-                        },
-                        "missing": {
-                            "item": name,
-                            "severity": "warning",
-                            "message": f"{name} 권장 영양소"
-                        },
-                        "reference": {
-                            "regulation": "21 CFR 101.9(c)(8)(ii)",
-                            "guidance": rag["answer"][:200] + "...",
-                            "sources": rag["sources"][:2]
-                        }
-                    })
-        
-        # Ingredients 검증
-        ingredients_section = soup.find('div', class_='section-title', string='INGREDIENTS:')
-        if ingredients_section:
-            section_parent = ingredients_section.parent
-            section_selector = self.get_css_selector(section_parent) if section_parent else "div.section"
+            print(f"\n📋 RAG 답변:")
+            print(rag_result.get('answer', 'N/A')[:200] + "...")
             
-            # 성분 순서
-            if label_data["ingredients"].get("text"):
-                rag_order = self.query_rag(
-                    "In what order must ingredients be listed on FDA labels?"
-                )
-                
-                errors.append({
-                    "location": {
-                        "selector": section_selector,
-                        "element_type": "ingredients-section"
-                    },
-                    "incorrect": {
-                        "current_value": label_data["ingredients"]["text"],
-                        "issue": "성분 순서가 무게 순서대로 나열되어야 함",
-                        "severity": "info",
-                        "message": f"성분 순서 확인 ({len(label_data['ingredients']['text'].split(','))}개)"
-                    },
-                    "reference": {
-                        "regulation": "21 CFR 101.4(a)",
-                        "guidance": rag_order["answer"][:200] + "...",
-                        "sources": rag_order["sources"][:2]
-                    }
-                })
-            
-            # 알레르겐 정보
-            rag_allergen = self.query_rag(
-                "What are FDA allergen labeling requirements?"
-            )
-            
-            errors.append({
-                "location": {
-                    "selector": section_selector,
-                    "element_type": "ingredients-section"
-                },
-                "missing": {
-                    "item": "Allergen information",
-                    "severity": "info",
-                    "message": "알레르겐 정보 권장"
-                },
-                "reference": {
-                    "regulation": "FALCPA",
-                    "guidance": rag_allergen["answer"][:200] + "...",
-                    "sources": rag_allergen["sources"][:2]
-                }
-            })
+            # 추가 검증 로직은 여기에...
         
-        print(f"  │  └─ ✅ 검증 완료 ({len(errors)} errors)")
-        
-        # 3. 최종 JSON 구성
-        result = {
-            "product_name": label_data["product_name"],
-            "source_html": html_file.name,
-            "product_type": label_data["product_type"],
+        # 결과 구성
+        output = {
+            "product_name": product_name,
+            "source_html": str(html_file),
+            "product_type": "beverage",
             "total_errors": len(errors),
-            "errors": errors
+            "errors": errors,
+            "metadata": {
+                "timestamp": time.time(),
+                "rag_system": "qdrant",
+                "collection": self.collection_name
+            }
         }
         
-        print(f"  └─ ✅ 완료")
-        print()
-        
-        return result
-    
-    def process_html_files(self, html_input_dir: str, output_dir: str):
-        """HTML 파일들 일괄 처리"""
-        html_dir = Path(html_input_dir)
-        out_dir = Path(output_dir)
-        out_dir.mkdir(exist_ok=True)
-        
-        html_files = sorted(html_dir.glob("*.html"))
-        
-        if not html_files:
-            print(f"❌ HTML 파일 없음: {html_dir}")
-            return
-        
-        print("="*60)
-        print(f"🚀 HTML 파일 처리 시작: {len(html_files)}개")
-        print("="*60)
-        print()
-        
-        for i, html_file in enumerate(html_files, 1):
-            print(f"[{i}/{len(html_files)}]")
-            
-            result = self.validate_html(html_file)
-            
-            # JSON 저장
-            output_file = out_dir / f"{html_file.stem}_errors.json"
+        # 파일 저장
+        if output_file:
+            output_file.parent.mkdir(parents=True, exist_ok=True)
             with open(output_file, 'w', encoding='utf-8') as f:
-                json.dump(result, f, indent=2, ensure_ascii=False)
-            
-            print(f"💾 저장: {output_file.name}\n")
-            time.sleep(0.3)  # API 레이트 리밋
+                json.dump(output, f, indent=2, ensure_ascii=False)
+            print(f"\n💾 결과 저장: {output_file}")
         
-        print("="*60)
-        print(f"✅ 완료: {len(html_files)}개 파일 처리됨")
-        print(f"💾 출력: {out_dir.absolute()}")
-        print("="*60)
+        return output
 
 
-def main():
-    """메인 실행"""
-    try:
-        validator = HTMLRAGValidator(chromadb_path="data/chromadb")
-        
-        validator.process_html_files(
-            html_input_dir="html_input",
-            output_dir="output_errors"
-        )
-        
-    except KeyboardInterrupt:
-        print("\n\n⚠️ 사용자 중단")
-        sys.exit(0)
-    except Exception as e:
-        print(f"\n❌ 오류 발생: {e}")
-        import traceback
-        traceback.print_exc()
-        sys.exit(1)
-
-
+# ========== CLI 실행 ==========
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) < 2:
+        print("Usage: python legal_reference_agent_qdrant.py <html_file>")
+        sys.exit(1)
+    
+    html_file = Path(sys.argv[1])
+    output_file = Path("test_output") / f"qdrant_{html_file.stem}.json"
+    
+    # Validator 생성
+    validator = HTMLRAGValidator(
+        qdrant_path="data/qdrant",
+        collection_name="fda_regulations"
+    )
+    
+    # 검증 실행
+    result = validator.validate_html(html_file, output_file)
+    
+    print("\n" + "="*60)
+    print("✅ 검증 완료!")
+    print(f"총 에러: {result['total_errors']}개")
+    print("="*60)
+
